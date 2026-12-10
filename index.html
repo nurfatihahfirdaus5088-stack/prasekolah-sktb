@@ -18,23 +18,83 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
     .bento-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 35px -12px rgba(15, 23, 42, 0.08);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.1);
     }
     .glass-panel {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
+      50% { opacity: 0.5; }
     }
     .live-dot { animation: pulseSoft 2s infinite; }
-    .fade-in { animation: fadeIn 0.35s ease-out; }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Animasi Maskot Robot Comel (RoboPra) */
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .bot-float {
+      animation: floatBot 3.2s ease-in-out infinite;
+    }
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-24deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-20deg); }
+    }
+    .bot-arm-wave {
+      transform-origin: 78px 66px;
+      animation: waveArm 2.6s ease-in-out infinite;
+    }
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .bot-eyes {
+      transform-origin: 50px 44px;
+      animation: blinkEyes 4s infinite;
+    }
+    @keyframes antennaPulse {
+      0%, 100% { fill: #fbbf24; filter: drop-shadow(0 0 2px #fbbf24); }
+      50% { fill: #fef08a; filter: drop-shadow(0 0 7px #fde047); }
+    }
+    .bot-bulb { animation: antennaPulse 1.8s infinite; }
+
+    @keyframes botHappyJump {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.12, 0.94) translateY(-16px) rotate(-5deg); }
+      65% { transform: scale(0.96, 1.05) translateY(-6px) rotate(5deg); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .bot-jump { animation: botHappyJump 0.55s ease; }
+
+    @keyframes heroTwinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.4; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 0.95; }
+    }
+    .twinkle-1 { animation: heroTwinkle 3.5s ease-in-out infinite; }
+    .twinkle-2 { animation: heroTwinkle 4.4s ease-in-out infinite 1s; }
+
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(35deg); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 16px;
+      animation: sparkleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
@@ -56,12 +116,14 @@
     </div>
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24">
 
-    <!-- Hero Banner -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 text-white p-6 sm:p-8 shadow-xl">
+    <!-- Hero Banner dengan Bintang Animasi -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 text-white p-6 sm:p-8 shadow-xl fade-in">
       <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
       <div class="absolute right-20 -bottom-24 w-64 h-64 rounded-full bg-cyan-300/15 blur-2xl pointer-events-none"></div>
+      <span class="absolute top-5 right-10 text-xl pointer-events-none twinkle-1">✨</span>
+      <span class="absolute bottom-5 left-1/2 text-lg pointer-events-none twinkle-2">⭐</span>
 
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
@@ -133,7 +195,7 @@
 
     <!-- Kad KPI Bento -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm">
+      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.05s">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Murid Berdaftar</span>
           <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">🎒</span>
@@ -142,7 +204,7 @@
         <p class="text-xs text-slate-500 mt-1" id="kpi-sub-class">Kelas Qurratu A'yun</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm">
+      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.12s">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Kehadiran Harian</span>
           <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">✅</span>
@@ -151,7 +213,7 @@
         <p class="text-xs text-slate-500 mt-1" id="kpi-att-detail">Disegerakkan daripada pelayan</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm">
+      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.19s">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Indeks KP2026</span>
           <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">🌟</span>
@@ -160,7 +222,7 @@
         <p class="text-xs text-slate-500 mt-1">Purata 6 Bidang Pembelajaran</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm">
+      <div class="bento-card glass-panel border border-white rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.26s">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Keselamatan</span>
           <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">🛡️</span>
@@ -234,7 +296,6 @@
 
     <!-- TAB 2: SENARAI & KEHADIRAN -->
     <div id="view-murid" class="tab-view hidden fade-in space-y-4">
-      <!-- Paparan Sekatan Zero-Leak untuk Pelawat -->
       <div id="murid-locked-panel" class="glass-panel border border-white rounded-3xl p-8 shadow-sm text-center space-y-3">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl">🛡️</div>
         <h2 class="text-xl font-extrabold text-slate-900">Senarai Murid Dilindungi (Zero-Leak PDPA)</h2>
@@ -246,7 +307,6 @@
         </button>
       </div>
 
-      <!-- Paparan Sebenar Hanya Selepas Guru Log Masuk -->
       <div id="murid-unlocked-panel" class="hidden glass-panel border border-white rounded-3xl p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
@@ -433,6 +493,65 @@
 
   </div>
 
+  <!-- MASKOT ROBOT COMEL INTERAKTIF (ROBOPRA) -->
+  <div id="robot-widget" class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
+    <!-- Kotak Dialog Robot -->
+    <div id="robot-bubble" class="max-w-[230px] bg-white/95 backdrop-blur-md border border-teal-100 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-lg transition-all duration-300">
+      <div class="flex items-start justify-between gap-2">
+        <p id="robot-speech" class="leading-relaxed">Hai! Saya RoboPra 🤖 Selamat datang ke Kelas Qurratu A'yun!</p>
+        <button onclick="hideRobotBubble()" class="text-slate-400 hover:text-slate-600 font-bold text-xs cursor-pointer" title="Tutup mesej">×</button>
+      </div>
+    </div>
+
+    <!-- Badan Robot SVG -->
+    <div class="relative flex items-center">
+      <button onclick="minimizeRobot()" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-slate-800/80 text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-slate-900 cursor-pointer z-10" title="Sorok robot">×</button>
+      <button id="robot-btn" onclick="interactRobot(event)" class="bot-float cursor-pointer focus:outline-none drop-shadow-xl" aria-label="Maskot Robot Prasekolah">
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bayang -->
+          <ellipse cx="50" cy="94" rx="22" ry="4" fill="#0F172A" fill-opacity="0.12"/>
+          <!-- Antena -->
+          <line x1="50" y1="14" x2="50" y2="24" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="11" r="5" class="bot-bulb"/>
+          <!-- Telinga -->
+          <rect x="17" y="37" width="7" height="16" rx="3.5" fill="#14B8A6"/>
+          <rect x="76" y="37" width="7" height="16" rx="3.5" fill="#14B8A6"/>
+          <!-- Kepala -->
+          <rect x="23" y="23" width="54" height="38" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
+          <!-- Skrin Muka -->
+          <rect x="30" y="30" width="40" height="23" rx="9" fill="#0F172A"/>
+          <!-- Mata Berkelip -->
+          <g class="bot-eyes">
+            <circle cx="41" cy="41" r="4.2" fill="#38BDF8"/>
+            <circle cx="59" cy="41" r="4.2" fill="#38BDF8"/>
+            <circle cx="42.2" cy="39.6" r="1.4" fill="#FFFFFF"/>
+            <circle cx="60.2" cy="39.6" r="1.4" fill="#FFFFFF"/>
+          </g>
+          <!-- Pipi Comel -->
+          <circle cx="34" cy="47" r="2.3" fill="#FB7185" fill-opacity="0.75"/>
+          <circle cx="66" cy="47" r="2.3" fill="#FB7185" fill-opacity="0.75"/>
+          <!-- Senyuman -->
+          <path d="M45 47.5C47 50 53 50 55 47.5" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Badan -->
+          <rect x="31" y="63" width="38" height="25" rx="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
+          <!-- Hati di Dada -->
+          <path d="M50 80.5C50 80.5 42 75.5 42 70.8C42 68.5 43.8 67 45.8 67C47.5 67 49 68 50 69.5C51 68 52.5 67 54.2 67C56.2 67 58 68.5 58 70.8C58 75.5 50 80.5 50 80.5Z" fill="#FB7185"/>
+          <!-- Tangan Kiri -->
+          <rect x="20" y="66" width="9" height="17" rx="4.5" transform="rotate(14 20 66)" fill="#14B8A6"/>
+          <!-- Tangan Kanan Melambai -->
+          <g class="bot-arm-wave">
+            <rect x="72" y="54" width="9" height="18" rx="4.5" transform="rotate(28 72 54)" fill="#14B8A6"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Butang Panggil Semula Robot Jika Disorok -->
+  <button id="robot-restore-btn" onclick="restoreRobot()" class="hidden fixed bottom-4 right-4 z-30 px-3.5 py-2 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-lg cursor-pointer">
+    🤖 Panggil RoboPra
+  </button>
+
   <!-- Modal Log Masuk Sebenar Supabase -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
@@ -467,6 +586,7 @@
     let currentChartType = "radar";
     let students = [];
     let announcements = [];
+    let robotMsgIndex = 0;
 
     const kpScores = {
       semua: [88, 92, 86, 82, 85, 90],
@@ -489,6 +609,90 @@
     document.getElementById("live-date").textContent = "📅 " + new Date().toLocaleDateString("ms-MY", {
       weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
+
+    // ===============================================================
+    // ANIMASI NOMBOR, PERCIKAN BINTANG & ROBOT INTERAKTIF
+    // ===============================================================
+    function animateNumber(elId, target, suffix = "") {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const end = Number(target) || 0;
+      const duration = 600;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function launchSparkles(x, y) {
+      const icons = ["✨", "⭐", "🌟", "💫", "🎈"];
+      for (let i = 0; i < 10; i++) {
+        const span = document.createElement("span");
+        span.className = "sparkle-particle";
+        span.textContent = icons[i % icons.length];
+        span.style.left = x + "px";
+        span.style.top = y + "px";
+        const angle = (Math.PI * 2 * i) / 10;
+        const dist = 42 + Math.random() * 45;
+        span.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        span.style.setProperty("--ty", (Math.sin(angle) * dist - 20) + "px");
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 950);
+      }
+    }
+
+    function interactRobot(event) {
+      const btn = document.getElementById("robot-btn");
+      btn.classList.remove("bot-jump");
+      void btn.offsetWidth;
+      btn.classList.add("bot-jump");
+
+      const rect = btn.getBoundingClientRect();
+      launchSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      const visitorMsgs = [
+        "Hai! Saya RoboPra 🤖 Selamat datang ke Prasekolah SK Tengku Bariah!",
+        "Kelas Qurratu A'yun belajar 6 Bidang KP2026 dengan seronok! 🌟",
+        "Jom makan buah dan minum air kosong hari ini! 🍎💧",
+        "Jangan risau, data murid di sini dilindungi privasi PDPA! 🛡️"
+      ];
+      const teacherMsgs = [
+        "Hai Cikgu! Semua rekod kehadiran disimpan selamat ke pelayan! 💾",
+        "Hebat! Anak-anak Kelas Qurratu A'yun semakin cemerlang! 🌟",
+        "Ingat tekan Log Keluar apabila selesai bertugas ya Cikgu! 🔐"
+      ];
+
+      const pool = isTeacherMode ? teacherMsgs : visitorMsgs;
+      robotMsgIndex = (robotMsgIndex + 1) % pool.length;
+      sayRobot(pool[robotMsgIndex]);
+    }
+
+    function sayRobot(text) {
+      const bubble = document.getElementById("robot-bubble");
+      const speech = document.getElementById("robot-speech");
+      speech.textContent = text;
+      bubble.classList.remove("hidden", "opacity-0");
+    }
+
+    function hideRobotBubble() {
+      document.getElementById("robot-bubble").classList.add("hidden");
+    }
+
+    function minimizeRobot() {
+      document.getElementById("robot-widget").classList.add("hidden");
+      document.getElementById("robot-restore-btn").classList.remove("hidden");
+    }
+
+    function restoreRobot() {
+      document.getElementById("robot-restore-btn").classList.add("hidden");
+      document.getElementById("robot-widget").classList.remove("hidden");
+      sayRobot("Yay! RoboPra kembali menemani anda! 🤖✨");
+    }
 
     // ===============================================================
     // PENGESAHAN & MOD GURU
@@ -540,17 +744,19 @@
       closeLoginModal();
       startAutoLock();
       syncSecurityUI();
+      sayRobot("Selamat bertugas! Mod Guru kini aktif. 🌟");
       await loadAllData();
     }
 
     async function lockTeacherMode() {
       isTeacherMode = false;
-      students = []; // Kosongkan memori pelayar serta-merta
+      students = [];
       clearInterval(lockInterval);
       if (sb) {
         try { await sb.auth.signOut(); } catch (e) {}
       }
       syncSecurityUI();
+      sayRobot("Skrin dikunci ke Mod Pelawat (Privasi PDPA). 🛡️");
       await loadSummaryAndStudents();
     }
 
@@ -649,27 +855,25 @@
       if (!sb) return;
       const filterVal = document.getElementById("class-filter").value;
 
-      // 1. Panggil fungsi agregat selamat (berfungsi untuk kedua-dua Mod Pelawat & Mod Guru)
       const { data: sum } = await sb.rpc("get_public_summary", { filter_umur: filterVal });
       if (sum) {
-        document.getElementById("kpi-total").textContent = sum.total;
+        animateNumber("kpi-total", sum.total, "");
         document.getElementById("kpi-sub-class").textContent = filterVal === "semua" ? "Kelas Qurratu A'yun (Semua)" : "Qurratu A'yun • " + filterVal;
-        document.getElementById("kpi-att").textContent = sum.pct + "%";
+        animateNumber("kpi-att", sum.pct, "%");
         document.getElementById("kpi-att-detail").textContent = `${sum.present} daripada ${sum.total} murid hadir`;
-        document.getElementById("kpi-kp").textContent = sum.avg_kp + "%";
+        animateNumber("kpi-kp", sum.avg_kp, "%");
 
         document.getElementById("hero-ring").setAttribute("stroke-dasharray", `${sum.pct}, 100`);
         document.getElementById("hero-ring-text").textContent = sum.pct + "%";
         document.getElementById("hero-present-label").textContent = `${sum.present} / ${sum.total} Hadir`;
       }
 
-      // 2. Hanya tarik senarai murid jika guru telah log masuk (RLS melindungi di server)
       if (isTeacherMode) {
         const { data: stRows } = await sb.from("students").select("*").order("id", { ascending: true });
         students = stRows || [];
         const filtered = filterVal === "semua" ? students : students.filter(s => s.umur === filterVal);
         const healthCount = filtered.filter(s => s.alahan !== "Tiada").length;
-        document.getElementById("kpi-health").textContent = healthCount;
+        animateNumber("kpi-health", healthCount, "");
         document.getElementById("kpi-health-note").textContent = "Murid dalam pemantauan alahan/kesihatan";
         renderStudentTable();
         renderManageList();
@@ -687,6 +891,13 @@
     async function setStudentStatus(id, newStatus) {
       if (!isTeacherMode || !sb) return;
       await sb.from("students").update({ status: newStatus }).eq("id", id);
+      if (newStatus === "Hadir") {
+        const botBtn = document.getElementById("robot-btn");
+        if (botBtn) {
+          const r = botBtn.getBoundingClientRect();
+          launchSparkles(r.left + 30, r.top + 30);
+        }
+      }
       await loadSummaryAndStudents();
     }
 
@@ -705,6 +916,8 @@
       await loadAllData();
       const toast = document.getElementById("save-toast");
       toast.classList.remove("hidden");
+      launchSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      sayRobot("Yay! Tetapan sekolah berjaya disimpan! 🎉");
       setTimeout(() => toast.classList.add("hidden"), 2500);
     }
 
@@ -721,6 +934,7 @@
       await sb.from("students").insert([{ kod_murid, nama, umur, status: "Hadir", alahan, kp_score }]);
       document.getElementById("add-nama").value = "";
       document.getElementById("add-alahan").value = "Tiada";
+      sayRobot("Murid baharu berjaya didaftarkan! 🎒✨");
       await loadSummaryAndStudents();
     }
 
@@ -738,6 +952,7 @@
       const masa = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
       await sb.from("announcements").insert([{ masa, teks }]);
       input.value = "";
+      sayRobot("Hebahan rasmi telah disiarkan! 📢");
       await loadAllData();
     }
 
@@ -779,6 +994,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: { duration: 900, easing: "easeOutQuart" },
           plugins: { legend: { display: false } },
           scales: currentChartType === "radar"
             ? { r: { min: 50, max: 100, ticks: { stepSize: 10, backdropColor: "transparent" } } }
@@ -817,6 +1033,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 900 },
         plugins: { legend: { display: false } },
         scales: { y: { min: 75, max: 100, ticks: { callback: v => v + "%" } } }
       }
