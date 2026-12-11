@@ -1,43 +1,62 @@
+```html
 <!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://xynkzounlhyyvvzqnnhy.supabase.co wss://xynkzounlhyyvvzqnnhy.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://xynkzounlhyyvvzqnnhy.supabase.co wss://xynkzounlhyyvvzqnnhy.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://www.canva.com; media-src 'self' https: data: blob:;" />
   <title>Prasekolah SK Tengku Bariah — Dashboard KP2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 0% 0%, #fef3c7 0%, transparent 38%),
-        radial-gradient(circle at 100% 15%, #e0f2fe 0%, transparent 42%),
-        radial-gradient(circle at 80% 100%, #fce7f3 0%, transparent 40%),
-        #f8fafc;
+    :root {
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
     }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(254, 240, 138, 0.48) 0px, transparent 42%),
+        radial-gradient(at 100% 8%, rgba(186, 230, 253, 0.55) 0px, transparent 44%),
+        radial-gradient(at 85% 95%, rgba(251, 207, 232, 0.42) 0px, transparent 40%),
+        radial-gradient(at 12% 88%, rgba(199, 210, 254, 0.45) 0px, transparent 42%);
+      background-attachment: fixed;
+    }
+    .font-display { font-family: var(--font-display); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .bento-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .bento-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 20px 38px -12px rgba(79, 70, 229, 0.14);
+      box-shadow: 0 24px 44px -14px rgba(67, 56, 202, 0.16);
     }
     .glass-panel {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.06);
     }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.45); }
+
     @keyframes pulseSoft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
     }
     .live-dot { animation: pulseSoft 2s infinite; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-in { animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -54,24 +73,17 @@
       50% { transform: rotate(10deg); }
       75% { transform: rotate(-20deg); }
     }
-    .bot-arm-wave {
-      transform-origin: 78px 66px;
-      animation: waveArm 2.6s ease-in-out infinite;
-    }
+    .bot-arm-wave { transform-origin: 78px 66px; animation: waveArm 2.6s ease-in-out infinite; }
     @keyframes blinkEyes {
       0%, 92%, 100% { transform: scaleY(1); }
       96% { transform: scaleY(0.1); }
     }
-    .bot-eyes {
-      transform-origin: 50px 44px;
-      animation: blinkEyes 4s infinite;
-    }
+    .bot-eyes { transform-origin: 50px 44px; animation: blinkEyes 4s infinite; }
     @keyframes antennaPulse {
       0%, 100% { fill: #fbbf24; filter: drop-shadow(0 0 2px #fbbf24); }
-      50% { fill: #fef08a; filter: drop-shadow(0 0 8px #fde047); }
+      50% { fill: #fef08a; filter: drop-shadow(0 0 9px #fde047); }
     }
     .bot-bulb { animation: antennaPulse 1.8s infinite; }
-
     @keyframes botHappyJump {
       0% { transform: scale(1) translateY(0); }
       35% { transform: scale(1.12, 0.94) translateY(-16px) rotate(-5deg); }
@@ -81,8 +93,8 @@
     .bot-jump { animation: botHappyJump 0.55s ease; }
 
     @keyframes heroTwinkle {
-      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.45; }
-      50% { transform: scale(1.22) rotate(15deg); opacity: 0.95; }
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
     }
     .twinkle-1 { animation: heroTwinkle 3.5s ease-in-out infinite; }
     .twinkle-2 { animation: heroTwinkle 4.4s ease-in-out infinite 1s; }
@@ -98,75 +110,121 @@
       font-size: 16px;
       animation: sparkleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    @media print {
+      body { background: #ffffff !important; }
+      body > *:not(#opr-modal) { display: none !important; }
+      #opr-modal {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #opr-modal-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen">
+<body class="text-slate-800 antialiased min-h-screen selection:bg-indigo-500 selection:text-white">
 
-  <!-- Bar Status Keselamatan Teratas -->
-  <div id="security-banner" class="bg-indigo-950 text-white text-xs py-2.5 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 shadow-md">
+  <header id="security-banner" class="bg-indigo-950/95 backdrop-blur-md text-white text-xs py-2.5 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 border-b border-white/10 shadow-lg shadow-indigo-950/15">
     <div class="flex items-center gap-2.5">
-      <span id="sec-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span id="sec-indicator" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+      </span>
       <span id="sec-status-text" class="font-medium text-indigo-100">
         Mod Pelawat (Privasi PDPA Aktif) — Pelayan hanya menghantar statistik umum.
       </span>
     </div>
     <div class="flex items-center gap-3">
-      <span id="autolock-timer" class="hidden text-amber-300 font-semibold"></span>
-      <button id="auth-toggle-btn" onclick="handleAuthButton()" class="px-3.5 py-1 rounded-lg font-bold bg-amber-400 hover:bg-amber-300 text-indigo-950 transition cursor-pointer shadow-sm">
+      <span id="live-clock" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-indigo-100 font-semibold tabular-nums">
+        🕒 --:--
+      </span>
+      <span id="autolock-timer" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-bold tabular-nums"></span>
+      <button id="auth-toggle-btn" onclick="handleAuthButton()" class="px-3.5 py-1.5 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-indigo-950 transition cursor-pointer shadow-sm active:scale-95">
         🔓 Log Masuk Guru
       </button>
     </div>
-  </div>
+  </header>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-28">
 
-    <!-- Hero Banner Ceria & Berwibawa -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/15 fade-in">
-      <div class="absolute -right-12 -top-16 w-72 h-72 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
-      <div class="absolute right-24 -bottom-24 w-64 h-64 rounded-full bg-rose-400/20 blur-2xl pointer-events-none"></div>
-      <span class="absolute top-5 right-10 text-xl pointer-events-none twinkle-1">✨</span>
-      <span class="absolute bottom-5 left-1/2 text-lg pointer-events-none twinkle-2">⭐</span>
+    <section class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-700 via-blue-600 to-cyan-500 text-white p-6 sm:p-8 shadow-2xl shadow-indigo-600/20 fade-in">
+      <div class="absolute inset-0 hero-pattern opacity-45 pointer-events-none"></div>
+      <div class="absolute -right-14 -top-16 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-24 -bottom-24 w-72 h-72 rounded-full bg-pink-400/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-emerald-300/20 blur-3xl pointer-events-none"></div>
+      <span class="absolute top-6 right-12 text-xl pointer-events-none twinkle-1">✨</span>
+      <span class="absolute bottom-6 left-1/2 text-lg pointer-events-none twinkle-2">⭐</span>
 
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-100 text-xs font-bold tracking-wide">
-            <span>🌟</span> KELAS QURRATU A'YUN • KURIKULUM KP2026
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-100 text-xs font-bold tracking-wide backdrop-blur-sm">
+              <span>🌟</span> KELAS QURRATU A'YUN • KURIKULUM KP2026
+            </div>
+            <span id="smart-greeting" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm">
+              ☀️ Selamat Datang!
+            </span>
           </div>
-          <h1 id="hero-school-name" class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+
+          <h1 id="hero-school-name" class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-tight drop-shadow-sm">
             Prasekolah SK Tengku Bariah
           </h1>
-          <p class="text-blue-50 text-sm sm:text-base">
-            Pemantauan holistik perkembangan kanak-kanak, kehadiran masa nyata, dan pemakanan sihat KPM berteraskan keselamatan data PDPA.
+          <p class="text-blue-50/95 text-sm sm:text-base leading-relaxed max-w-xl">
+            Pemantauan holistik perkembangan kanak-kanak, kehadiran masa nyata, galeri bacaan awal, dokumentasi OPR dan pemakanan sihat KPM berteraskan keselamatan PDPA.
           </p>
-          <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs text-blue-50">
-            <span id="live-date" class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl font-medium"></span>
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl font-medium">Tema: <strong id="hero-theme" class="text-amber-200">Alam Hidupan & Flora</strong></span>
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl font-medium">Guru: <strong id="hero-teacher" class="text-white">Cikgu Azima Binti Abdullah</strong></span>
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl font-medium">PPM: <strong id="hero-ppm" class="text-white">Siti Nur Fatihah Bt Muhammad Firdaus</strong></span>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-blue-50">
+            <span id="live-date" class="bg-white/15 border border-white/15 backdrop-blur-md px-3 py-1.5 rounded-xl font-semibold"></span>
+            <span class="bg-white/15 border border-white/15 backdrop-blur-md px-3 py-1.5 rounded-xl font-medium">
+              🎨 Tema: <strong id="hero-theme" class="text-amber-200">Alam Hidupan & Flora</strong>
+            </span>
+            <span class="bg-white/15 border border-white/15 backdrop-blur-md px-3 py-1.5 rounded-xl font-medium">
+              👩‍🏫 Guru: <strong id="hero-teacher" class="text-white">Cikgu Azima Binti Abdullah</strong>
+            </span>
+            <span class="bg-white/15 border border-white/15 backdrop-blur-md px-3 py-1.5 rounded-xl font-medium">
+              🤝 PPM: <strong id="hero-ppm" class="text-white">Siti Nur Fatihah Bt Muhammad Firdaus</strong>
+            </span>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 bg-white/15 border border-white/25 backdrop-blur-md p-4 rounded-2xl shadow-inner">
-          <div class="flex items-center gap-3">
-            <div class="relative w-16 h-16">
-              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
-                <path class="text-white/25" stroke="currentColor" stroke-width="3.5" fill="none"
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 bg-slate-950/20 border border-white/25 backdrop-blur-xl p-4 sm:p-5 rounded-3xl shadow-xl">
+          <div class="flex items-center gap-3.5">
+            <div class="relative w-20 h-20 flex-shrink-0">
+              <svg class="w-20 h-20 -rotate-90 drop-shadow" viewBox="0 0 36 36">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="100%" stop-color="#4ade80" />
+                  </linearGradient>
+                </defs>
+                <path class="text-white/20" stroke="currentColor" stroke-width="3.6" fill="none"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <path id="hero-ring" class="text-amber-300 transition-all duration-700" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"
+                <path id="hero-ring" stroke="url(#ringGrad)" stroke-width="3.6" stroke-linecap="round" fill="none"
+                  class="transition-all duration-700"
                   stroke-dasharray="0, 100"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
               </svg>
-              <span id="hero-ring-text" class="absolute inset-0 flex items-center justify-center text-sm font-extrabold">0%</span>
+              <span id="hero-ring-text" class="absolute inset-0 flex items-center justify-center text-base font-extrabold tabular-nums">0%</span>
             </div>
             <div>
-              <p class="text-xs text-blue-100">Kehadiran Semasa</p>
-              <p class="text-lg font-bold leading-tight" id="hero-present-label">0 / 0 Hadir</p>
+              <p class="text-[11px] uppercase tracking-wider text-blue-100 font-bold">Kehadiran Semasa</p>
+              <p class="text-xl font-extrabold leading-tight mt-0.5 tabular-nums" id="hero-present-label">0 / 0 Hadir</p>
+              <p class="text-[11px] text-emerald-200 font-semibold mt-0.5">● Segerak Masa Nyata</p>
             </div>
           </div>
 
-          <div class="border-t sm:border-t-0 sm:border-l border-white/25 pt-3 sm:pt-0 sm:pl-4">
-            <label for="class-filter" class="block text-[11px] uppercase tracking-wider text-blue-100 font-semibold mb-1">Paparan Murid</label>
-            <select id="class-filter" onchange="loadSummaryAndStudents()" class="w-full bg-white text-indigo-950 rounded-xl px-3 py-2 text-sm font-bold shadow-sm focus:outline-none">
+          <div class="border-t sm:border-t-0 sm:border-l border-white/20 pt-3 sm:pt-0 sm:pl-4 min-w-[195px]">
+            <label for="class-filter" class="block text-[11px] uppercase tracking-wider text-blue-100 font-bold mb-1.5">Tapis Kumpulan Umur</label>
+            <select id="class-filter" onchange="loadSummaryAndStudents()" class="w-full bg-white text-indigo-950 rounded-xl px-3.5 py-2.5 text-sm font-bold shadow-md focus:outline-none focus:ring-2 focus:ring-amber-300 cursor-pointer">
               <option value="semua">Kelas Qurratu A'yun (Semua)</option>
               <option value="5 Tahun">Qurratu A'yun (5 Tahun)</option>
               <option value="6 Tahun">Qurratu A'yun (6 Tahun)</option>
@@ -176,76 +234,92 @@
       </div>
     </section>
 
-    <!-- Navigasi Tab -->
-    <nav class="glass-panel border border-white rounded-2xl p-1.5 shadow-sm flex gap-1.5 overflow-x-auto">
-      <button onclick="switchTab('ringkasan')" id="tab-btn-ringkasan" class="tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/20 transition cursor-pointer">
-        ✨ Paparan Eksekutif
+    <nav class="glass-panel border border-white/90 rounded-2xl p-1.5 shadow-md flex gap-1.5 overflow-x-auto">
+      <button onclick="switchTab('ringkasan')" id="tab-btn-ringkasan" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/25 transition cursor-pointer">
+        ✨ Eksekutif
       </button>
-      <button onclick="switchTab('murid')" id="tab-btn-murid" class="tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">
-        👧🏽 Senarai & Kehadiran
+      <button onclick="switchTab('profil')" id="tab-btn-profil" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        🏫 Profil & Montaj
       </button>
-      <button onclick="switchTab('kurikulum')" id="tab-btn-kurikulum" class="tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">
-        📚 Kurikulum KP2026
+      <button onclick="switchTab('bacaan')" id="tab-btn-bacaan" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        📖 Bacaan Awal
       </button>
-      <button onclick="switchTab('keselamatan')" id="tab-btn-keselamatan" class="tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">
-        🍽️ Menu KPM & Privasi
+      <button onclick="switchTab('opr')" id="tab-btn-opr" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        📄 Ruangan OPR
       </button>
-      <button onclick="switchTab('tetapan')" id="tab-btn-tetapan" class="tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">
+      <button onclick="switchTab('murid')" id="tab-btn-murid" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        👧🏽 Kehadiran
+      </button>
+      <button onclick="switchTab('kurikulum')" id="tab-btn-kurikulum" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        📚 KP2026
+      </button>
+      <button onclick="switchTab('keselamatan')" id="tab-btn-keselamatan" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+        🍽️ Menu KPM
+      </button>
+      <button onclick="switchTab('tetapan')" id="tab-btn-tetapan" class="tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
         ⚙️ Tetapan
       </button>
     </nav>
 
-    <!-- Kad KPI Bento -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bento-card glass-panel border border-white border-t-4 border-t-sky-500 rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.05s">
+      <div class="relative overflow-hidden bento-card glass-panel border border-white border-t-4 border-t-sky-500 rounded-3xl p-5 fade-in" style="animation-delay: 0.05s">
+        <div class="absolute -right-3 -bottom-3 text-6xl opacity-[0.07] pointer-events-none select-none">🎒</div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Murid Berdaftar</span>
-          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">🎒</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Murid Berdaftar</span>
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-100 to-sky-200/70 text-sky-600 flex items-center justify-center text-xl shadow-inner">🎒</span>
         </div>
-        <p class="text-3xl font-extrabold text-sky-700 mt-3" id="kpi-total">0</p>
-        <p class="text-xs text-slate-500 mt-1" id="kpi-sub-class">Kelas Qurratu A'yun</p>
+        <p class="font-display text-4xl font-bold text-sky-700 mt-3 tabular-nums" id="kpi-total">0</p>
+        <p class="text-xs text-slate-500 font-medium mt-1.5" id="kpi-sub-class">Kelas Qurratu A'yun</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white border-t-4 border-t-emerald-500 rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.12s">
+      <div class="relative overflow-hidden bento-card glass-panel border border-white border-t-4 border-t-emerald-500 rounded-3xl p-5 fade-in" style="animation-delay: 0.12s">
+        <div class="absolute -right-3 -bottom-3 text-6xl opacity-[0.07] pointer-events-none select-none">✅</div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kehadiran Harian</span>
-          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">✅</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Kehadiran Harian</span>
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200/70 text-emerald-600 flex items-center justify-center text-xl shadow-inner">✅</span>
         </div>
-        <p class="text-3xl font-extrabold text-emerald-600 mt-3" id="kpi-att">0%</p>
-        <p class="text-xs text-slate-500 mt-1" id="kpi-att-detail">Disegerakkan daripada pelayan</p>
+        <p class="font-display text-4xl font-bold text-emerald-600 mt-3 tabular-nums" id="kpi-att">0%</p>
+        <div class="w-full bg-emerald-100/80 h-1.5 rounded-full mt-2 overflow-hidden">
+          <div id="kpi-att-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-1.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-slate-500 font-medium mt-1.5" id="kpi-att-detail">Disegerakkan daripada pelayan</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white border-t-4 border-t-violet-500 rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.19s">
+      <div class="relative overflow-hidden bento-card glass-panel border border-white border-t-4 border-t-violet-500 rounded-3xl p-5 fade-in" style="animation-delay: 0.19s">
+        <div class="absolute -right-3 -bottom-3 text-6xl opacity-[0.07] pointer-events-none select-none">🌟</div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Indeks KP2026</span>
-          <span class="w-10 h-10 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-xl">🌟</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Indeks KP2026</span>
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200/70 text-violet-600 flex items-center justify-center text-xl shadow-inner">🌟</span>
         </div>
-        <p class="text-3xl font-extrabold text-violet-600 mt-3" id="kpi-kp">0%</p>
-        <p class="text-xs text-slate-500 mt-1">Purata 6 Bidang Pembelajaran</p>
+        <p class="font-display text-4xl font-bold text-violet-600 mt-3 tabular-nums" id="kpi-kp">0%</p>
+        <div class="w-full bg-violet-100/80 h-1.5 rounded-full mt-2 overflow-hidden">
+          <div id="kpi-kp-bar" class="bg-gradient-to-r from-violet-500 to-fuchsia-400 h-1.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-slate-500 font-medium mt-1.5">Purata 6 Bidang Pembelajaran</p>
       </div>
 
-      <div class="bento-card glass-panel border border-white border-t-4 border-t-amber-500 rounded-2xl p-5 shadow-sm fade-in" style="animation-delay: 0.26s">
+      <div class="relative overflow-hidden bento-card glass-panel border border-white border-t-4 border-t-amber-500 rounded-3xl p-5 fade-in" style="animation-delay: 0.26s">
+        <div class="absolute -right-3 -bottom-3 text-6xl opacity-[0.07] pointer-events-none select-none">🛡️</div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Status Keselamatan</span>
-          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">🛡️</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Status Keselamatan</span>
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200/70 text-amber-600 flex items-center justify-center text-xl shadow-inner">🛡️</span>
         </div>
-        <p class="text-3xl font-extrabold text-amber-600 mt-3" id="kpi-health">100%</p>
-        <p class="text-xs text-slate-500 mt-1" id="kpi-health-note">Protokol PDPA & RLS aktif</p>
+        <p class="font-display text-4xl font-bold text-amber-600 mt-3 tabular-nums" id="kpi-health">100%</p>
+        <p class="text-xs text-slate-500 font-medium mt-1.5" id="kpi-health-note">Protokol PDPA & RLS aktif</p>
       </div>
     </section>
 
-    <!-- TAB 1: PAPARAN EKSEKUTIF -->
     <div id="view-ringkasan" class="tab-view fade-in space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bento-card glass-panel border border-white rounded-3xl p-6 shadow-sm">
+        <div class="lg:col-span-7 bento-card glass-panel border border-white rounded-3xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Pencapaian 6 Bidang Pembelajaran (KP2026)</h2>
+              <h2 class="font-display text-xl font-bold text-slate-900">Pencapaian 6 Bidang Pembelajaran (KP2026)</h2>
               <p class="text-xs text-slate-500">Data agregat kelas — tiada identiti individu didedahkan</p>
             </div>
-            <div class="inline-flex bg-indigo-50 p-1 rounded-xl">
-              <button onclick="switchChartType('radar')" id="btn-radar" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer">Radar</button>
-              <button onclick="switchChartType('bar')" id="btn-bar" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 cursor-pointer">Carta Bar</button>
+            <div class="inline-flex bg-indigo-50/90 p-1 rounded-xl border border-indigo-100">
+              <button onclick="switchChartType('radar')" id="btn-radar" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer transition">Radar</button>
+              <button onclick="switchChartType('bar')" id="btn-bar" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-indigo-700 cursor-pointer transition">Carta Bar</button>
             </div>
           </div>
           <div class="h-72">
@@ -253,13 +327,13 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6 shadow-sm">
+        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Trend Kehadiran Mingguan</h2>
+              <h2 class="font-display text-xl font-bold text-slate-900">Trend Kehadiran Mingguan</h2>
               <p class="text-xs text-slate-500">Prestasi kehadiran 5 hari bersekolah</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">Sasaran >90%</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs font-bold">🎯 Sasaran >90%</span>
           </div>
           <div class="h-72">
             <canvas id="trendChart"></canvas>
@@ -267,92 +341,312 @@
         </div>
       </div>
 
-      <!-- Kad Ringkas Menu Hari Ini di Paparan Eksekutif -->
-      <div class="bento-card glass-panel border border-white rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl">🍽️</span>
+      <div class="bento-card glass-panel border border-white rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center text-2xl shadow-inner">🍽️</div>
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Menu Berkhasiat Hari Ini (Standard KPM)</h2>
-              <p class="text-xs text-slate-500" id="home-menu-subtitle">Minggu 1 • Susunan makan berat semasa waktu rehat</p>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Menu Berkhasiat Hari Ini (Standard KPM)</h2>
+              <p class="text-xs text-slate-500 font-medium" id="home-menu-subtitle">Minggu 1 • Susunan makan berat semasa waktu rehat</p>
             </div>
           </div>
-          <button onclick="switchTab('keselamatan')" class="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+          <button onclick="switchTab('keselamatan')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 px-4 py-2 rounded-xl transition cursor-pointer">
             Lihat Jadual 4 Minggu Penuh →
           </button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70">
-            <span class="inline-block text-[11px] font-extrabold text-amber-800 bg-amber-200/60 px-2.5 py-0.5 rounded-full uppercase">☀️ Sarapan Pagi (8:00 PG • Ringan)</span>
-            <p id="home-menu-sarapan" class="font-bold text-slate-800 text-sm mt-2">Memuatkan...</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/95 to-orange-50/60 border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block text-[11px] font-extrabold text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full uppercase">☀️ Sarapan Pagi (8:00 PG • Ringan)</span>
+              <span class="text-xs">🥛</span>
+            </div>
+            <p id="home-menu-sarapan" class="font-bold text-slate-800 text-sm mt-2.5 leading-relaxed">Memuatkan...</p>
           </div>
-          <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/70">
-            <span class="inline-block text-[11px] font-extrabold text-sky-800 bg-sky-200/60 px-2.5 py-0.5 rounded-full uppercase">🍱 Waktu Rehat (10:00 PG • Makan Berat)</span>
-            <p id="home-menu-rehat" class="font-bold text-slate-800 text-sm mt-2">Memuatkan...</p>
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/95 to-emerald-50/50 border border-sky-200/80 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block text-[11px] font-extrabold text-sky-800 bg-sky-200/70 px-2.5 py-0.5 rounded-full uppercase">🍱 Waktu Rehat (10:00 PG • Makan Berat)</span>
+              <span class="text-xs">🍎</span>
+            </div>
+            <p id="home-menu-rehat" class="font-bold text-slate-800 text-sm mt-2.5 leading-relaxed">Memuatkan...</p>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bento-card glass-panel border border-white rounded-3xl p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-extrabold text-slate-900">Jadual & Aktiviti Pembelajaran Hari Ini</h2>
-            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">240 Minit / Hari</span>
+        <div class="lg:col-span-7 bento-card glass-panel border border-white rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-slate-900">Jadual & Aktiviti Pembelajaran Hari Ini</h2>
+              <p class="text-xs text-slate-500">Status dikemas kini automatik mengikut waktu semasa</p>
+            </div>
+            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">⏱️ 240 Minit / Hari</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="daily-schedule"></div>
         </div>
 
-        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6 shadow-sm flex flex-col">
+        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6 flex flex-col">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-lg font-extrabold text-slate-900">Hebahan Rasmi Kelas</h2>
-            <span class="text-[11px] font-bold text-indigo-500">🔒 Disanitasi</span>
+            <h2 class="font-display text-xl font-bold text-slate-900">Hebahan Rasmi Kelas</h2>
+            <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">🔒 Disanitasi</span>
           </div>
-          <div id="announcement-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-56 pr-1"></div>
+          <div id="announcement-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-60 pr-1"></div>
 
           <div id="teacher-note-box" class="mt-4 pt-3 border-t border-slate-200/70">
-            <div id="note-locked-msg" class="text-xs text-slate-500 bg-slate-100 rounded-xl p-2.5 text-center">
+            <div id="note-locked-msg" class="text-xs text-slate-500 bg-slate-100/80 rounded-xl p-3 text-center font-medium">
               🔒 Log masuk Mod Guru untuk menambah hebahan baharu.
             </div>
             <div id="note-input-group" class="hidden flex gap-2">
-              <input type="text" id="new-note-input" maxlength="140" placeholder="Tulis hebahan baru (maks 140 aksara)..." class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <button onclick="addAnnouncement()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">Siar</button>
+              <input type="text" id="new-note-input" maxlength="140" onkeydown="if(event.key==='Enter') addAnnouncement()" placeholder="Tulis hebahan baru (maks 140 aksara)..." class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <button onclick="addAnnouncement()" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer shadow-sm">Siar</button>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: SENARAI & KEHADIRAN -->
+    <div id="view-profil" class="tab-view hidden fade-in space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-extrabold">🏫 PROFIL SEKOLAH</span>
+            <button onclick="switchTab('tetapan')" class="teacher-only hidden text-xs font-bold text-indigo-600 hover:underline cursor-pointer">✏️ Edit</button>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Latar Belakang Prasekolah</h2>
+          <p id="profil-latar-belakang" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-3 rounded-2xl bg-sky-50/80 border border-sky-100">
+              <p class="text-[11px] font-bold text-sky-700 uppercase">Nama Kelas</p>
+              <p class="font-bold text-slate-800 text-sm mt-0.5">Qurratu A'yun</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-100">
+              <p class="text-[11px] font-bold text-amber-700 uppercase">Kapasiti & Umur</p>
+              <p class="font-bold text-slate-800 text-sm mt-0.5">5 & 6 Tahun (KP2026)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="bento-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white p-6 shadow-xl shadow-indigo-500/15 flex flex-col justify-between">
+            <div class="absolute -right-6 -bottom-6 text-7xl opacity-15 pointer-events-none">🌟</div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">🌟 VISI PRASEKOLAH</span>
+              <h3 class="font-display text-2xl font-bold mt-4 leading-snug" id="profil-visi-text"></h3>
+            </div>
+            <p class="text-xs text-blue-100 mt-6 font-medium">Teraju Pendidikan Awal Kanak-Kanak Berkualiti</p>
+          </div>
+
+          <div class="bento-card glass-panel border border-white border-t-4 border-t-emerald-500 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">🎯 MISI PRASEKOLAH</span>
+              <ul id="profil-misi-list" class="mt-4 space-y-2.5 text-sm text-slate-700"></ul>
+            </div>
+            <p class="text-[11px] text-slate-400 font-semibold mt-5">Berteraskan Kurikulum Prasekolah 2026 (KP2026)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bento-card glass-panel border border-white rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-bold text-slate-900">🎬 Video Montaj Prasekolah SK Tengku Bariah</h2>
+              <p id="montaj-subtitle" class="text-xs text-slate-500">Sorotan suasana kelas, aktiviti pembelajaran & keceriaan murid Qurratu A'yun</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-100 text-rose-700 text-xs font-bold">▶ Montaj Rasmi</span>
+          </div>
+
+          <div id="montaj-player-wrap" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner"></div>
+
+          <div id="montaj-teacher-quick" class="hidden pt-2 border-t border-slate-200/70">
+            <label class="block text-xs font-bold text-indigo-700 mb-1.5">🔗 Kemaskini Pautan Video Montaj (YouTube / Google Drive / Canva / MP4)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="quick-video-url" placeholder="Contoh: https://www.youtube.com/watch?v=..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <button onclick="saveQuickVideo()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Simpan Video</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card glass-panel border border-white rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display text-xl font-bold text-slate-900">📌 Sudut Keperluan & Info Tambahan</h2>
+                <p class="text-xs text-slate-500">Senarai keperluan kelas, peringatan ibu bapa & pautan penting</p>
+              </div>
+            </div>
+            <div id="keperluan-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div id="keperluan-teacher-box" class="hidden pt-3 border-t border-slate-200/70 space-y-2">
+            <p class="text-[11px] font-extrabold text-indigo-700 uppercase">➕ Tambah Perkara / Keperluan Baharu</p>
+            <input type="text" id="add-kep-tajuk" placeholder="Tajuk (cth: Keperluan Baju Sukan / Takwim)" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <div class="flex gap-2">
+              <input type="text" id="add-kep-isi" placeholder="Butiran ringkas keperluan..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <button onclick="addKeperluan()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Tambah</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-bacaan" class="tab-view hidden fade-in space-y-6">
+      <div class="glass-panel border border-white rounded-3xl p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
+              📖 SUDUT LITERASI AWAL • BAHASA MELAYU
+            </div>
+            <h2 class="font-display text-2xl font-bold text-slate-900">Galeri Bacaan Awal (Murid 5 & 6 Tahun)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Klik butang <strong>🔊 Dengar Sebutan</strong> untuk membantu anak-anak membaca mengikut kaedah suku kata berwarna (<span class="text-rose-600 font-bold">Merah</span> + <span class="text-blue-600 font-bold">Biru</span>).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 bg-indigo-50/90 p-1.5 rounded-2xl border border-indigo-100 self-start">
+            <button onclick="filterBacaan('semua')" id="bac-btn-semua" class="bac-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">Semua</button>
+            <button onclick="filterBacaan('5 Tahun')" id="bac-btn-5" class="bac-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer">🐣 5 Tahun (Asas KV)</button>
+            <button onclick="filterBacaan('6 Tahun')" id="bac-btn-6" class="bac-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer">🚀 6 Tahun (KVKV & Ayat)</button>
+          </div>
+        </div>
+
+        <div id="bacaan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div class="pt-4 border-t border-slate-200/70">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-xl font-bold text-slate-900">📚 Cerita Pendek Baca Bersama (Ayat Mudah)</h3>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Sesuai 5 & 6 Tahun</span>
+          </div>
+          <div id="cerita-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div id="bacaan-teacher-box" class="hidden p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-3">
+          <p class="text-xs font-extrabold text-indigo-900">➕ Tambah Kad Bacaan Awal Baharu (Mod Guru)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <select id="add-bac-umur" class="bg-white border border-slate-200 rounded-xl px-3 py-2 font-semibold">
+              <option value="5 Tahun">5 Tahun (Asas)</option>
+              <option value="6 Tahun">6 Tahun (Lanjutan)</option>
+            </select>
+            <input type="text" id="add-bac-suku1" placeholder="Suku Kata 1 (cth: bo)" class="bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <input type="text" id="add-bac-suku2" placeholder="Suku Kata 2 (cth: la)" class="bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <input type="text" id="add-bac-ikon" placeholder="Emoji (cth: ⚽)" class="bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <input type="text" id="add-bac-ayat" placeholder="Ayat mudah (cth: Ini bola Ali.)" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <button onclick="addBacaanCard()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl px-4 py-2 cursor-pointer">Simpan Kad</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-opr" class="tab-view hidden fade-in space-y-6">
+      <div class="glass-panel border border-white rounded-3xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-2">📄 DOKUMENTASI RASMI PRASEKOLAH</span>
+            <h2 class="font-display text-2xl font-bold text-slate-900">Ruangan OPR (One Page Report)</h2>
+            <p class="text-xs text-slate-500">Koleksi laporan ringkas aktiviti Prasekolah SK Tengku Bariah — sedia dipapar & dicetak dalam format 1 muka surat (A4).</p>
+          </div>
+          <button onclick="toggleOprForm()" id="opr-add-toggle-btn" class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-bold shadow-md cursor-pointer">
+            ➕ Tambah OPR Baharu
+          </button>
+        </div>
+
+        <div id="opr-form-box" class="hidden p-5 rounded-2xl bg-indigo-50/75 border border-indigo-200 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-indigo-950 text-sm">📝 Cipta Laporan OPR Baharu</h3>
+            <button onclick="toggleOprForm()" class="text-slate-500 font-bold cursor-pointer">Tutup ×</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">Tajuk Program / Aktiviti</label>
+              <input type="text" id="opr-tajuk" placeholder="cth: Minggu Orientasi & Transisi Prasekolah 2026" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Tarikh & Masa</label>
+              <input type="text" id="opr-tarikh" placeholder="cth: 12 Jan 2026 • 8:00 PG" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Kategori / Anjuran</label>
+              <input type="text" id="opr-kategori" value="Prasekolah SK Tengku Bariah" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Tempat / Sasaran</label>
+              <input type="text" id="opr-tempat" value="Kelas Qurratu A'yun (5 & 6 Tahun)" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Pautan Fail OPR Luar (PDF/Canva - Pilihan)</label>
+              <input type="url" id="opr-link" placeholder="https://..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">Objektif Program</label>
+              <input type="text" id="opr-objektif" placeholder="cth: Membina keyakinan diri murid baharu dan menyesuaikan diri dengan rutin kelas." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">Ringkasan Aktiviti</label>
+              <textarea id="opr-ringkasan" rows="2" placeholder="Huraikan pengisian aktiviti yang dijalankan..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Impak / Refleksi</label>
+              <textarea id="opr-impak" rows="2" placeholder="cth: 100% murid seronok & aktif..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2"></textarea>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">Gambar Aktiviti (Muat naik gambar dari peranti atau tampal URL)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="file" id="opr-img-file" accept="image/*" onchange="handleOprImageUpload(event)" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+                <input type="url" id="opr-img-url" placeholder="Atau tampal pautan URL gambar (https://...)" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2">
+              </div>
+              <input type="hidden" id="opr-img-data" value="">
+            </div>
+          </div>
+          <button onclick="saveNewOpr()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer shadow-sm">
+            💾 Simpan & Terbitkan OPR
+          </button>
+        </div>
+
+        <div id="opr-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
     <div id="view-murid" class="tab-view hidden fade-in space-y-4">
-      <div id="murid-locked-panel" class="glass-panel border border-white rounded-3xl p-8 shadow-sm text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">🛡️</div>
-        <h2 class="text-xl font-extrabold text-slate-900">Senarai Murid Dilindungi (Zero-Leak PDPA)</h2>
-        <p class="text-sm text-slate-500 max-w-lg mx-auto">
+      <div id="murid-locked-panel" class="glass-panel border border-white rounded-3xl p-10 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-100 to-sky-100 text-indigo-600 flex items-center justify-center text-3xl shadow-inner">🛡️</div>
+        <h2 class="font-display text-2xl font-bold text-slate-900">Senarai Murid Dilindungi (Zero-Leak PDPA)</h2>
+        <p class="text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
           Dalam <strong>Mod Pelawat</strong>, senarai nama murid dan catatan kesihatan <strong>tidak dimuat turun daripada pelayan sama sekali</strong> bagi melindungi privasi kanak-kanak.
         </p>
-        <button onclick="handleAuthButton()" class="mt-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer shadow-sm">
+        <button onclick="handleAuthButton()" class="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-bold cursor-pointer shadow-lg shadow-indigo-500/20 transition">
           🔓 Log Masuk Guru untuk Urus Kehadiran
         </button>
       </div>
 
-      <div id="murid-unlocked-panel" class="hidden glass-panel border border-white rounded-3xl p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+      <div id="murid-unlocked-panel" class="hidden glass-panel border border-white rounded-3xl p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Rekod Murid — Kelas Qurratu A'yun</h2>
+            <h2 class="font-display text-xl font-bold text-slate-900">Rekod Murid — Kelas Qurratu A'yun</h2>
             <p class="text-xs text-slate-500">Perubahan kehadiran disimpan terus ke pangkalan data sekolah.</p>
           </div>
-          <input type="text" id="search-input" oninput="renderStudentTable()" placeholder="Cari kod atau nama murid..." class="bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="markAllPresent()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+              ✅ Tanda Semua Hadir
+            </button>
+            <input type="text" id="search-input" oninput="renderStudentTable()" placeholder="🔍 Cari kod atau nama murid..." class="bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[220px]">
+          </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setStatusFilter('semua')" id="sf-semua" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer">Semua</button>
+          <button onclick="setStatusFilter('Hadir')" id="sf-Hadir" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50 cursor-pointer">✅ Hadir</button>
+          <button onclick="setStatusFilter('Sakit')" id="sf-Sakit" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-amber-50 cursor-pointer">🤒 Sakit</button>
+          <button onclick="setStatusFilter('Tidak Hadir')" id="sf-Tidak Hadir" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-rose-50 cursor-pointer">❌ Tidak Hadir</button>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-100 bg-white/70">
           <table class="w-full text-sm text-left">
-            <thead class="text-xs text-slate-500 uppercase bg-indigo-50/70">
+            <thead class="text-xs text-slate-500 uppercase bg-indigo-50/80">
               <tr>
-                <th class="px-4 py-3 rounded-l-xl">Kod / Nama Murid</th>
-                <th class="px-4 py-3">Umur</th>
-                <th class="px-4 py-3">Status Kehadiran</th>
-                <th class="px-4 py-3">Catatan Kesihatan</th>
-                <th class="px-4 py-3 rounded-r-xl">Penguasaan KP2026</th>
+                <th class="px-4 py-3.5">Murid</th>
+                <th class="px-4 py-3.5">Umur</th>
+                <th class="px-4 py-3.5">Status Kehadiran</th>
+                <th class="px-4 py-3.5">Catatan Kesihatan</th>
+                <th class="px-4 py-3.5">Penguasaan KP2026</th>
               </tr>
             </thead>
             <tbody id="student-table-body" class="divide-y divide-slate-100"></tbody>
@@ -361,112 +655,109 @@
       </div>
     </div>
 
-    <!-- TAB 3: KURIKULUM KP2026 -->
     <div id="view-kurikulum" class="tab-view hidden fade-in space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm">
-          <h2 class="text-lg font-extrabold text-slate-900">Peruntukan Masa Mingguan (1,200 Minit)</h2>
+        <div class="glass-panel border border-white rounded-3xl p-6">
+          <h2 class="font-display text-xl font-bold text-slate-900">Peruntukan Masa Mingguan (1,200 Minit)</h2>
           <p class="text-xs text-slate-500 mb-5">Struktur rasmi Kurikulum Prasekolah 2026 (240 minit sehari termasuk rehat)</p>
-          <div id="kp-time-bars" class="space-y-3.5"></div>
+          <div id="kp-time-bars" class="space-y-4"></div>
         </div>
 
-        <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm">
-          <h2 class="text-lg font-extrabold text-slate-900">6 Bidang Pembelajaran Teras</h2>
+        <div class="glass-panel border border-white rounded-3xl p-6">
+          <h2 class="font-display text-xl font-bold text-slate-900">6 Bidang Pembelajaran Teras</h2>
           <p class="text-xs text-slate-500 mb-5">Penilaian holistik berasaskan pemerhatian dan portofolio murid</p>
-          <div id="kp-domains-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="kp-domains-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: MENU KITARAN 4 MINGGU KPM & PRIVASI -->
     <div id="view-keselamatan" class="tab-view hidden fade-in space-y-6">
-      <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm space-y-5">
+      <div class="glass-panel border border-white rounded-3xl p-6 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-xl font-extrabold text-slate-900">Menu Standard Prasekolah KPM (Kitaran 4 Minggu)</h2>
-              <span id="menu-group-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Kumpulan A: Ahad – Khamis</span>
+              <h2 class="font-display text-2xl font-bold text-slate-900">Menu Standard Prasekolah KPM (Kitaran 4 Minggu)</h2>
+              <span id="menu-group-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Kumpulan A: Ahad – Khamis</span>
             </div>
             <p class="text-xs text-slate-500 mt-1">
               ☀️ <strong>Sarapan Pagi (8:00 PG):</strong> Menu ringan & susu • 🍱 <strong>Waktu Rehat (10:00 PG):</strong> Makan berat, buah & air kosong
             </p>
           </div>
 
-          <div class="inline-flex bg-indigo-50 p-1 rounded-2xl gap-1 self-start">
-            <button onclick="selectMenuWeek(1)" id="wk-btn-1" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">Minggu 1</button>
-            <button onclick="selectMenuWeek(2)" id="wk-btn-2" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer">Minggu 2</button>
-            <button onclick="selectMenuWeek(3)" id="wk-btn-3" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer">Minggu 3</button>
-            <button onclick="selectMenuWeek(4)" id="wk-btn-4" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer">Minggu 4</button>
+          <div class="inline-flex bg-indigo-50/90 border border-indigo-100 p-1 rounded-2xl gap-1 self-start">
+            <button onclick="selectMenuWeek(1)" id="wk-btn-1" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition">Minggu 1</button>
+            <button onclick="selectMenuWeek(2)" id="wk-btn-2" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer transition">Minggu 2</button>
+            <button onclick="selectMenuWeek(3)" id="wk-btn-3" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer transition">Minggu 3</button>
+            <button onclick="selectMenuWeek(4)" id="wk-btn-4" class="wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer transition">Minggu 4</button>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-sky-50 border border-indigo-100">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50/90 via-white to-sky-50/90 border border-indigo-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span id="menu-today-badge" class="text-xs font-extrabold text-indigo-800 uppercase tracking-wide">📅 Menu Hari Ini</span>
-            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Patuh Garis Panduan Pemakanan KPM</span>
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full">✅ Patuh Garis Panduan Pemakanan KPM</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div class="p-3 rounded-xl bg-white border border-amber-200/70">
+            <div class="p-3.5 rounded-xl bg-white border border-amber-200/80">
               <p class="text-[11px] font-extrabold text-amber-700 uppercase">☀️ Sarapan Pagi (8:00 PG)</p>
               <p id="menu-sarapan-text" class="font-bold text-slate-800 mt-1">Memuatkan...</p>
             </div>
-            <div class="p-3 rounded-xl bg-white border border-sky-200/70">
+            <div class="p-3.5 rounded-xl bg-white border border-sky-200/80">
               <p class="text-[11px] font-extrabold text-sky-700 uppercase">🍱 Waktu Rehat (10:00 PG — Makan Berat)</p>
               <p id="menu-rehat-text" class="font-bold text-slate-800 mt-1">Memuatkan...</p>
             </div>
           </div>
         </div>
 
-        <div id="menu-week-grid" class="grid grid-cols-1 md:grid-cols-5 gap-3"></div>
+        <div id="menu-week-grid" class="grid grid-cols-1 md:grid-cols-5 gap-3.5"></div>
       </div>
 
-      <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm">
+      <div class="glass-panel border border-white rounded-3xl p-6">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-extrabold text-slate-900">Perisai Keselamatan & PDPA</h2>
+          <h2 class="font-display text-xl font-bold text-slate-900">Perisai Keselamatan & PDPA</h2>
           <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Disahkan Pelayan</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-slate-100">
-            <span class="text-lg">🔐</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+            <span class="text-xl">🔐</span>
             <div>
               <p class="font-bold text-slate-800">Row-Level Security (RLS)</p>
-              <p class="text-xs text-slate-500">Pelawat awam disekat daripada membaca rekod individu & alahan murid.</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Pelawat awam disekat daripada membaca rekod individu & alahan murid.</p>
             </div>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-slate-100">
-            <span class="text-lg">⏱️</span>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+            <span class="text-xl">⏱️</span>
             <div>
               <p class="font-bold text-slate-800">Log Keluar Automatik 3 Minit</p>
-              <p class="text-xs text-slate-500">Sesi guru ditamatkan automatik jika skrin dibiarkan tanpa sentuhan.</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Sesi guru ditamatkan automatik jika skrin dibiarkan tanpa sentuhan.</p>
             </div>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-slate-100">
-            <span class="text-lg">🧹</span>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+            <span class="text-xl">🧹</span>
             <div>
               <p class="font-bold text-slate-800">Sanitasi Anti-XSS & CSP</p>
-              <p class="text-xs text-slate-500">Semua input dibersihkan & rangkaian dihadkan kepada pelayan rasmi sekolah.</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Semua input dibersihkan & rangkaian dihadkan kepada pelayan rasmi sekolah.</p>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 5: TETAPAN SEKOLAH, MENU 4 MINGGU & MURID -->
     <div id="view-tetapan" class="tab-view hidden fade-in space-y-6">
-      <div id="tetapan-locked" class="glass-panel border border-white rounded-3xl p-8 shadow-sm text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">🔒</div>
-        <h2 class="text-xl font-extrabold text-slate-900">Tetapan Dilindungi</h2>
-        <p class="text-sm text-slate-500 max-w-md mx-auto">
-          Sila log masuk dengan akaun <strong>Guru / PPM</strong> untuk mengubah minggu menu, maklumat sekolah, atau senarai murid.
+      <div id="tetapan-locked" class="glass-panel border border-white rounded-3xl p-10 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-600 flex items-center justify-center text-3xl shadow-inner">🔒</div>
+        <h2 class="font-display text-2xl font-bold text-slate-900">Tetapan Dilindungi</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+          Sila log masuk dengan akaun <strong>Guru / PPM</strong> untuk mengubah minggu menu, maklumat sekolah, visi misi, video montaj, atau senarai murid.
         </p>
-        <button onclick="handleAuthButton()" class="mt-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer shadow-sm">
+        <button onclick="handleAuthButton()" class="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-bold cursor-pointer shadow-lg shadow-indigo-500/20 transition">
           🔓 Log Masuk Sekarang
         </button>
       </div>
 
       <div id="tetapan-unlocked" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm space-y-4">
-          <h2 class="text-lg font-extrabold text-slate-900">Kemaskini Maklumat Sekolah & Menu 4 Minggu</h2>
+        <div class="glass-panel border border-white rounded-3xl p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-slate-900">Kemaskini Sekolah, Profil, Montaj & Menu</h2>
           <div class="space-y-3 text-sm">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Nama Prasekolah</label>
@@ -485,6 +776,26 @@
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Tema Pengajaran Minggu Ini</label>
               <input type="text" id="set-theme" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-2.5">
+              <p class="text-xs font-extrabold text-sky-900">🏫 Profil, Visi Misi & Video Montaj</p>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Visi Prasekolah</label>
+                <input type="text" id="set-visi" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Misi Prasekolah (1 baris = 1 poin)</label>
+                <textarea id="set-misi" rows="3" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Latar Belakang Prasekolah</label>
+                <textarea id="set-latar" rows="3" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Pautan Video Montaj (YouTube / Google Drive / Canva / MP4)</label>
+                <input type="url" id="set-video-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+              </div>
             </div>
 
             <div class="pt-2 border-t border-slate-200/70 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -506,77 +817,94 @@
               </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2.5">
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
               <p class="text-xs font-extrabold text-indigo-900">Pinda Menu Hari Tertentu (Jika Perlu)</p>
               <div class="grid grid-cols-2 gap-2">
-                <select id="edit-menu-week" onchange="loadMenuEditorFields()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold">
+                <select id="edit-menu-week" onchange="loadMenuEditorFields()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                   <option value="1">Minggu 1</option>
                   <option value="2">Minggu 2</option>
                   <option value="3">Minggu 3</option>
                   <option value="4">Minggu 4</option>
                 </select>
-                <select id="edit-menu-day" onchange="loadMenuEditorFields()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold"></select>
+                <select id="edit-menu-day" onchange="loadMenuEditorFields()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-amber-800 mb-1">☀️ Sarapan Pagi (8:00 PG - Ringan)</label>
-                <input type="text" id="edit-menu-sarapan" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+                <input type="text" id="edit-menu-sarapan" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-sky-800 mb-1">🍱 Waktu Rehat (10:00 PG - Makan Berat)</label>
-                <input type="text" id="edit-menu-rehat" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+                <input type="text" id="edit-menu-rehat" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
               </div>
             </div>
           </div>
 
-          <button onclick="saveSchoolSettings()" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer shadow-sm">
-            💾 Simpan Semua Tetapan & Menu
+          <button onclick="saveSchoolSettings()" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer shadow-md">
+            💾 Simpan Semua Tetapan, Profil & Menu
           </button>
           <p id="save-toast" class="hidden text-xs font-bold text-emerald-600 text-center"></p>
         </div>
 
-        <div class="glass-panel border border-white rounded-3xl p-6 shadow-sm space-y-4">
-          <h2 class="text-lg font-extrabold text-slate-900">Tambah / Urus Murid Qurratu A'yun</h2>
+        <div class="glass-panel border border-white rounded-3xl p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-slate-900">Tambah / Urus Murid Qurratu A'yun</h2>
           <p class="text-xs text-slate-500">Elakkan menyimpan No. MyKid atau alamat rumah di sini.</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div class="sm:col-span-2">
               <label class="block text-xs font-bold text-slate-600 mb-1">Nama Murid</label>
-              <input type="text" id="add-nama" placeholder="Contoh: Nurul Iman bt Ahmad" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input type="text" id="add-nama" placeholder="Contoh: Nurul Iman bt Ahmad" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Kumpulan Umur</label>
-              <select id="add-umur" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none">
+              <select id="add-umur" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none">
                 <option value="5 Tahun">5 Tahun</option>
                 <option value="6 Tahun">6 Tahun</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Penguasaan KP2026 (%)</label>
-              <input type="number" id="add-kp" value="85" min="0" max="100" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none">
+              <input type="number" id="add-kp" value="85" min="0" max="100" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none">
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs font-bold text-slate-600 mb-1">Alahan / Kesihatan</label>
-              <input type="text" id="add-alahan" value="Tiada" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none">
+              <input type="text" id="add-alahan" value="Tiada" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none">
             </div>
           </div>
 
-          <button onclick="addStudent()" class="w-full bg-indigo-950 hover:bg-indigo-900 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+          <button onclick="addStudent()" class="w-full bg-indigo-950 hover:bg-indigo-900 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer shadow-md">
             ➕ Tambah Murid ke Pangkalan Data
           </button>
 
           <div class="pt-3 border-t border-slate-200/70">
             <p class="text-xs font-bold text-slate-500 uppercase mb-2">Senarai Semasa</p>
-            <div id="manage-student-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+            <div id="manage-student-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
     </div>
 
+  </main>
+
+  <div id="opr-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="opr-modal-card" class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-indigo-100 fade-in my-auto">
+      <div class="no-print flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
+        <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">📄 Pratonton Rasmi One Page Report (OPR)</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">🖨️ Cetak / Simpan PDF</button>
+          <button onclick="closeOprModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer">Tutup</button>
+        </div>
+      </div>
+      <div id="opr-print-content" class="space-y-4 text-slate-800"></div>
+    </div>
   </div>
 
-  <!-- MASKOT ROBOT COMEL INTERAKTIF (ROBOPRA EDISI CERIA INDIGO) -->
+  <div id="global-toast" class="hidden fixed bottom-5 left-5 z-50 bg-indigo-950 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center gap-2 fade-in">
+    <span id="global-toast-icon">✅</span>
+    <span id="global-toast-msg">Berjaya dikemas kini!</span>
+  </div>
+
   <div id="robot-widget" class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
-    <div id="robot-bubble" class="max-w-[235px] bg-white/95 backdrop-blur-md border border-indigo-100 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-lg transition-all duration-300">
+    <div id="robot-bubble" class="max-w-[245px] bg-white/95 backdrop-blur-md border border-indigo-100 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-xl transition-all duration-300">
       <div class="flex items-start justify-between gap-2">
         <p id="robot-speech" class="leading-relaxed">Hai! Saya RoboPra 🤖 Selamat datang ke Kelas Qurratu A'yun!</p>
         <button onclick="hideRobotBubble()" class="text-slate-400 hover:text-slate-600 font-bold text-xs cursor-pointer" title="Tutup mesej">×</button>
@@ -584,7 +912,7 @@
     </div>
 
     <div class="relative flex items-center">
-      <button onclick="minimizeRobot()" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-indigo-950/85 text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-indigo-950 cursor-pointer z-10" title="Sorok robot">×</button>
+      <button onclick="minimizeRobot()" class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-indigo-950/90 text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-indigo-950 cursor-pointer z-10" title="Sorok robot">×</button>
       <button id="robot-btn" onclick="interactRobot()" class="bot-float cursor-pointer focus:outline-none drop-shadow-xl" aria-label="Maskot Robot Prasekolah">
         <svg width="86" height="86" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="50" cy="94" rx="22" ry="4" fill="#312E81" fill-opacity="0.14"/>
@@ -614,15 +942,14 @@
     </div>
   </div>
 
-  <button id="robot-restore-btn" onclick="restoreRobot()" class="hidden fixed bottom-4 right-4 z-30 px-3.5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg cursor-pointer">
+  <button id="robot-restore-btn" onclick="restoreRobot()" class="hidden fixed bottom-4 right-4 z-30 px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg cursor-pointer">
     🤖 Panggil RoboPra
   </button>
 
-  <!-- Modal Log Masuk Sebenar Supabase -->
-  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-indigo-100 fade-in">
       <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">🔐</div>
-      <h3 class="text-xl font-extrabold text-slate-900">Log Masuk Guru / PPM</h3>
+      <h3 class="font-display text-2xl font-bold text-slate-900">Log Masuk Guru / PPM</h3>
       <p class="text-xs text-slate-500 mt-1">Gunakan emel & kata laluan rasmi yang telah didaftarkan di Supabase.</p>
 
       <div class="space-y-3 mt-4">
@@ -633,28 +960,125 @@
 
       <div class="flex gap-2 mt-5">
         <button onclick="closeLoginModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>
-        <button id="login-submit-btn" onclick="verifyTeacherLogin()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-bold text-white cursor-pointer">Log Masuk</button>
+        <button id="login-submit-btn" onclick="verifyTeacherLogin()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-sm font-bold text-white cursor-pointer">Log Masuk</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ===============================================================
-    // TAMPAL PUBLISHABLE KEY ANDA DI BAWAH INI (SATU TEMPAT SAHAJA)
-    // ===============================================================
     const SUPABASE_URL = "https://xynkzounlhyyvvzqnnhy.supabase.co";
     const SUPABASE_KEY = "sb_publishable_2dDv1kzfNhTwUKCytYd2bA_7yRM7EL0";
+    const EXTRAS_STORAGE_KEY = "sktb_prasekolah_extras_v1";
 
     let sb = null;
     let isTeacherMode = false;
     let lockCountdown = 180;
     let lockInterval = null;
     let currentChartType = "radar";
+    let statusFilter = "semua";
+    let bacaanFilter = "semua";
     let students = [];
     let announcements = [];
     let robotMsgIndex = 0;
+    let toastTimer = null;
 
-    // Menu Standard Prasekolah KPM (4 Minggu x 5 Hari - Makan Berat Semasa Waktu Rehat)
+    const defaultExtras = {
+      visi: "Melahirkan generasi prasekolah yang ceria, berakhlak mulia, celik literasi dan bersedia melangkah ke alam persekolahan dengan penuh keyakinan.",
+      misi: [
+        "Menyediakan persekitaran pembelajaran yang selamat, inklusif dan merangsang ingin tahu kanak-kanak.",
+        "Melaksanakan Kurikulum Prasekolah 2026 (KP2026) secara holistik melalui pendekatan belajar melalui bermain.",
+        "Membudayakan amalan pemakanan sihat KPM serta kerjasama erat bersama ibu bapa dan komuniti."
+      ],
+      latarBelakang: "Prasekolah SK Tengku Bariah (Kelas Qurratu A'yun) merupakan program pendidikan awal kanak-kanak di bawah Kementerian Pendidikan Malaysia yang menempatkan murid berumur 5 dan 6 tahun.\n\nDibimbing oleh guru prasekolah dan Pembantu Pengurusan Murid (PPM) yang berdedikasi, kelas ini menekankan keseimbangan perkembangan sosioemosi, kognitif, kerohanian, fizikal serta literasi awal dalam suasana yang mesra kanak-kanak.",
+      videoUrl: "",
+      keperluan: [
+        { id: 1, tajuk: "Pakaian & Kebersihan Diri", isi: "Pastikan anak membawa sepasang pakaian ganti serta botol air bertanda nama setiap hari." },
+        { id: 2, tajuk: "Pengambilan & Penghantaran", isi: "Waktu persekolahan bermula jam 8:00 pagi hingga 12:00 tengah hari. Sila maklumkan guru jika wakil berbeza menjemput murid." },
+        { id: 3, tajuk: "Pemakanan & Alahan", isi: "Makanan disediakan mengikut Menu Standard Prasekolah KPM. Sila maklumkan sebarang alahan makanan kepada guru/PPM." }
+      ],
+      bacaanCards: [
+        { id: 1, umur: "5 Tahun", suku1: "a", suku2: "e  i  o  u", perkataan: "Vokal Asas", ikon: "🔤", ayat: "Sebut huruf vokal: a, e, i, o, u." },
+        { id: 2, umur: "5 Tahun", suku1: "ba", suku2: "ju", perkataan: "baju", ikon: "👕", ayat: "Ini baju baharu adik." },
+        { id: 3, umur: "5 Tahun", suku1: "bo", suku2: "la", perkataan: "bola", ikon: "⚽", ayat: "Ali suka main bola." },
+        { id: 4, umur: "5 Tahun", suku1: "bu", suku2: "ku", perkataan: "buku", ikon: "📘", ayat: "Saya suka baca buku." },
+        { id: 5, umur: "5 Tahun", suku1: "ro", suku2: "ti", perkataan: "roti", ikon: "🍞", ayat: "Ibu beli roti sedap." },
+        { id: 6, umur: "5 Tahun", suku1: "su", suku2: "su", perkataan: "susu", ikon: "🥛", ayat: "Minum susu setiap pagi." },
+        { id: 7, umur: "6 Tahun", suku1: "ku", suku2: "cing", perkataan: "kucing", ikon: "🐱", ayat: "Kucing comel itu tidur di sofa." },
+        { id: 8, umur: "6 Tahun", suku1: "bu", suku2: "nga", perkataan: "bunga", ikon: "🌸", ayat: "Bunga raya berwarna merah cerah." },
+        { id: 9, umur: "6 Tahun", suku1: "se", suku2: "ko-lah", perkataan: "sekolah", ikon: "🏫", ayat: "Saya gembira datang ke sekolah." },
+        { id: 10, umur: "6 Tahun", suku1: "ru", suku2: "mah", perkataan: "rumah", ikon: "🏠", ayat: "Rumah nenek sangat bersih dan kemas." },
+        { id: 11, umur: "6 Tahun", suku1: "po", suku2: "kok", perkataan: "pokok", ikon: "🌳", ayat: "Pokok hijau memberi udara segar." },
+        { id: 12, umur: "6 Tahun", suku1: "ep", suku2: "al", perkataan: "epal", ikon: "🍎", ayat: "Makan buah epal baik untuk kesihatan." }
+      ],
+      ceritaPendek: [
+        {
+          id: 1,
+          tajuk: "🐱 Kucing Comel Mimi",
+          tahap: "5 & 6 Tahun",
+          ayat: "Mimi ada seekor kucing. Nama kucing itu Putih. Putih suka minum susu. Mimi sayang akan Putih.",
+          soalan: "Apakah nama kucing Mimi?"
+        },
+        {
+          id: 2,
+          tajuk: "🌱 Pokok Bunga Cikgu",
+          tahap: "6 Tahun",
+          ayat: "Di taman prasekolah ada banyak pokok bunga. Setiap pagi, murid menyiram pokok bersama cikgu. Bunga kembang mekar dan cantik.",
+          soalan: "Bilakah murid menyiram pokok bunga?"
+        }
+      ],
+      oprList: [
+        {
+          id: 1,
+          tajuk: "Program Minggu Orientasi & Transisi Prasekolah",
+          tarikh: "Januari 2026 • 8:00 PG – 12:00 TGH",
+          kategori: "Unit Prasekolah SKTB",
+          tempat: "Kelas Qurratu A'yun",
+          objektif: "Membantu murid 5 dan 6 tahun menyesuaikan diri dengan persekitaran sekolah, guru, PPM dan rakan baharu.",
+          ringkasan: "Murid disambut mesra dengan aktiviti suai kenal, nyanyian ceria, pengenalan rutin kebersihan diri serta lawatan sekitar kawasan sekolah.",
+          impak: "Murid kelihatan teruja, berkeyakinan dan dapat mengikuti rutin harian prasekolah dengan baik.",
+          gambar: "",
+          linkLuar: ""
+        },
+        {
+          id: 2,
+          tajuk: "Bengkel Pemakanan Sihat & Adab Meja Makan KPM",
+          tarikh: "Februari 2026 • 10:00 PG",
+          kategori: "Kesihatan & Sahsiah",
+          tempat: "Ruang Makan Prasekolah",
+          objektif: "Memupuk amalan membasuh tangan sebelum makan, membaca doa dan menghargai makanan berkhasiat.",
+          ringkasan: "Guru dan PPM membimbing murid mengenal kumpulan makanan piramid sihat serta amalan minum air kosong selepas waktu rehat.",
+          impak: "100% murid mengamalkan tertib makan berjemaah dan habiskan hidangan berkhasiat yang disediakan.",
+          gambar: "",
+          linkLuar: ""
+        }
+      ]
+    };
+
+    let portalExtras = loadLocalExtras();
+
+    function loadLocalExtras() {
+      try {
+        const raw = localStorage.getItem(EXTRAS_STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultExtras));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultExtras)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultExtras));
+      }
+    }
+
+    async function persistExtras() {
+      try {
+        localStorage.setItem(EXTRAS_STORAGE_KEY, JSON.stringify(portalExtras));
+      } catch (e) {}
+
+      if (isTeacherMode && sb) {
+        try {
+          await sb.from("school_settings").update({ portal_extras: portalExtras }).eq("id", 1);
+        } catch (e) {}
+      }
+    }
+
     const defaultKpmMenu = {
       1: [
         { sarapan: "Biskut Krim Kraker (4 keping) + Susu Bermalta + Air Kosong", rehat: "Mi Goreng (Isi Ayam + Sawi + Telur) + Buah-buahan + Air Kosong" },
@@ -709,9 +1133,450 @@
       return div.innerHTML;
     }
 
+    function safeUrl(url) {
+      const u = String(url || "").trim();
+      if (!u) return "";
+      if (u.startsWith("https://") || u.startsWith("http://") || u.startsWith("data:image/")) return u;
+      return "";
+    }
+
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("global-toast");
+      document.getElementById("global-toast-icon").textContent = icon;
+      document.getElementById("global-toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hrs = now.getHours();
+      const clockStr = now.toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", hour12: true });
+      const clockEl = document.getElementById("live-clock");
+      if (clockEl) clockEl.textContent = "🕒 " + clockStr;
+
+      const greetEl = document.getElementById("smart-greeting");
+      if (greetEl) {
+        if (hrs < 12) greetEl.textContent = "🌅 Selamat Pagi! Jom Belajar & Ceria";
+        else if (hrs < 15) greetEl.textContent = "☀️ Selamat Tengah Hari!";
+        else if (hrs < 19) greetEl.textContent = "🌤️ Selamat Petang!";
+        else greetEl.textContent = "🌙 Selamat Malam!";
+      }
+    }
+
     document.getElementById("live-date").textContent = "📅 " + new Date().toLocaleDateString("ms-MY", {
       weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
+    updateClockAndGreeting();
+    setInterval(() => {
+      updateClockAndGreeting();
+      renderDailySchedule();
+    }, 30000);
+
+    function parseVideoEmbed(rawUrl) {
+      const url = safeUrl(rawUrl);
+      if (!url) return null;
+
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return { type: "iframe", src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0` };
+      }
+
+      const gdMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gdMatch) {
+        return { type: "iframe", src: `https://drive.google.com/file/d/${gdMatch[1]}/preview` };
+      }
+
+      if (url.includes("canva.com/design/")) {
+        const embedUrl = url.includes("?embed") ? url : url.split("?")[0] + "?embed";
+        return { type: "iframe", src: embedUrl };
+      }
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        return { type: "video", src: url };
+      }
+
+      return { type: "link", src: url };
+    }
+
+    function renderProfilAndMontaj() {
+      document.getElementById("profil-latar-belakang").textContent = portalExtras.latarBelakang || defaultExtras.latarBelakang;
+      document.getElementById("profil-visi-text").textContent = portalExtras.visi || defaultExtras.visi;
+
+      const misiItems = Array.isArray(portalExtras.misi) ? portalExtras.misi : defaultExtras.misi;
+      document.getElementById("profil-misi-list").innerHTML = misiItems.map(m => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] font-extrabold flex-shrink-0 mt-0.5">✓</span>
+          <span class="leading-relaxed">${escapeHTML(m)}</span>
+        </li>
+      `).join("");
+
+      if (document.getElementById("set-visi")) {
+        document.getElementById("set-visi").value = portalExtras.visi || "";
+        document.getElementById("set-misi").value = misiItems.join("\n");
+        document.getElementById("set-latar").value = portalExtras.latarBelakang || "";
+        document.getElementById("set-video-url").value = portalExtras.videoUrl || "";
+        document.getElementById("quick-video-url").value = portalExtras.videoUrl || "";
+      }
+
+      const playerWrap = document.getElementById("montaj-player-wrap");
+      const parsed = parseVideoEmbed(portalExtras.videoUrl);
+      if (!parsed) {
+        playerWrap.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-indigo-950 via-blue-900 to-sky-800 text-white space-y-3">
+            <div class="w-16 h-16 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-3xl shadow-lg">🎬</div>
+            <h3 class="font-display text-xl font-bold">Video Montaj Prasekolah SKTB</h3>
+            <p class="text-xs text-blue-100 max-w-md leading-relaxed">
+              Belum ada pautan video dimuatkan. Log masuk <strong>Mod Guru</strong> dan tampal pautan YouTube, Google Drive, Canva atau MP4 untuk menayangkan montaj rasmi di sini.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1 text-[11px] text-amber-200 font-semibold">
+              <span class="bg-white/10 px-2.5 py-1 rounded-full">✨ Suasana Kelas</span>
+              <span class="bg-white/10 px-2.5 py-1 rounded-full">🎨 Aktiviti Murid</span>
+              <span class="bg-white/10 px-2.5 py-1 rounded-full">🏆 Pencapaian</span>
+            </div>
+          </div>
+        `;
+      } else if (parsed.type === "iframe") {
+        playerWrap.innerHTML = `<iframe src="${escapeHTML(parsed.src)}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (parsed.type === "video") {
+        playerWrap.innerHTML = `<video controls class="w-full h-full object-cover"><source src="${escapeHTML(parsed.src)}"></video>`;
+      } else {
+        playerWrap.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-indigo-950 text-white space-y-3">
+            <span class="text-4xl">🎥</span>
+            <p class="text-sm font-bold">Pautan Video Montaj Disediakan</p>
+            <a href="${escapeHTML(parsed.src)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-amber-400 text-indigo-950 text-xs font-extrabold">Buka Video Montaj ↗</a>
+          </div>
+        `;
+      }
+
+      const kepList = Array.isArray(portalExtras.keperluan) ? portalExtras.keperluan : [];
+      document.getElementById("keperluan-list").innerHTML = kepList.length
+        ? kepList.map(k => `
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/60 to-white border border-amber-100 flex items-start justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-800 text-xs sm:text-sm">📌 ${escapeHTML(k.tajuk)}</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(k.isi)}</p>
+            </div>
+            ${isTeacherMode ? `<button onclick="deleteKeperluan(${Number(k.id)})" class="text-[11px] text-rose-500 font-bold hover:bg-rose-50 px-2 py-0.5 rounded-lg cursor-pointer">Padam</button>` : ""}
+          </div>
+        `).join("")
+        : `<p class="text-xs text-slate-400 text-center py-6">Tiada nota keperluan tambahan buat masa ini.</p>`;
+    }
+
+    async function saveQuickVideo() {
+      if (!isTeacherMode) return;
+      portalExtras.videoUrl = document.getElementById("quick-video-url").value.trim();
+      await persistExtras();
+      renderProfilAndMontaj();
+      showToast("Pautan video montaj dikemas kini!", "🎬");
+    }
+
+    async function addKeperluan() {
+      if (!isTeacherMode) return;
+      const tajuk = document.getElementById("add-kep-tajuk").value.trim();
+      const isi = document.getElementById("add-kep-isi").value.trim();
+      if (!tajuk || !isi) return;
+      portalExtras.keperluan = [{ id: Date.now(), tajuk, isi }, ...(portalExtras.keperluan || [])];
+      document.getElementById("add-kep-tajuk").value = "";
+      document.getElementById("add-kep-isi").value = "";
+      await persistExtras();
+      renderProfilAndMontaj();
+      showToast("Keperluan tambahan berjaya ditambah!", "📌");
+    }
+
+    async function deleteKeperluan(id) {
+      if (!isTeacherMode) return;
+      portalExtras.keperluan = (portalExtras.keperluan || []).filter(k => Number(k.id) !== Number(id));
+      await persistExtras();
+      renderProfilAndMontaj();
+      showToast("Item dipadam.", "🗑️");
+    }
+
+    function speakMalay(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Pelayar ini tidak menyokong audio sebutan automatik.", "🔊");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ms-MY";
+      utter.rate = 0.82;
+      utter.pitch = 1.08;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function filterBacaan(val) {
+      bacaanFilter = val;
+      document.querySelectorAll(".bac-btn").forEach(b => {
+        b.className = "bac-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer";
+      });
+      const idMap = { semua: "bac-btn-semua", "5 Tahun": "bac-btn-5", "6 Tahun": "bac-btn-6" };
+      const active = document.getElementById(idMap[val]);
+      if (active) active.className = "bac-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer";
+      renderBacaanGallery();
+    }
+
+    function renderBacaanGallery() {
+      const cards = Array.isArray(portalExtras.bacaanCards) ? portalExtras.bacaanCards : defaultExtras.bacaanCards;
+      const filtered = bacaanFilter === "semua" ? cards : cards.filter(c => c.umur === bacaanFilter);
+
+      document.getElementById("bacaan-grid").innerHTML = filtered.map(c => {
+        const speakText = c.perkataan === "Vokal Asas" ? "a, e, i, o, u" : `${c.perkataan}. ${c.ayat}`;
+        return `
+          <div class="bento-card p-5 rounded-3xl bg-white border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${c.umur === '5 Tahun' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
+                  ${escapeHTML(c.umur)}
+                </span>
+                ${isTeacherMode ? `<button onclick="deleteBacaanCard(${Number(c.id)})" class="text-[11px] text-rose-500 font-bold cursor-pointer">Padam</button>` : ""}
+              </div>
+
+              <div class="flex items-center gap-3.5 mt-3">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center text-3xl flex-shrink-0">${escapeHTML(c.ikon || "📖")}</div>
+                <div>
+                  <p class="font-display text-2xl sm:text-3xl font-bold tracking-wide">
+                    <span class="text-rose-600">${escapeHTML(c.suku1)}</span><span class="text-blue-600">${escapeHTML(c.suku2)}</span>
+                  </p>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase mt-0.5">${escapeHTML(c.perkataan)}</p>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 rounded-xl p-3 mt-3 leading-relaxed">
+                “${escapeHTML(c.ayat)}”
+              </p>
+            </div>
+
+            <button onclick='speakMalay(${JSON.stringify(speakText)})' class="w-full py-2 rounded-xl bg-gradient-to-r from-indigo-50 to-sky-50 hover:from-indigo-100 hover:to-sky-100 border border-indigo-100 text-indigo-700 text-xs font-extrabold cursor-pointer transition">
+              🔊 Dengar Sebutan
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const stories = Array.isArray(portalExtras.ceritaPendek) ? portalExtras.ceritaPendek : defaultExtras.ceritaPendek;
+      document.getElementById("cerita-grid").innerHTML = stories.map(st => `
+        <div class="bento-card p-5 rounded-3xl bg-gradient-to-br from-amber-50/70 via-white to-sky-50/70 border border-amber-200/70 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display text-lg font-bold text-slate-900">${escapeHTML(st.tajuk)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-amber-800 text-[11px] font-bold">${escapeHTML(st.tahap)}</span>
+          </div>
+          <p class="text-sm text-slate-700 font-medium leading-relaxed bg-white/90 p-3.5 rounded-2xl border border-slate-100">
+            ${escapeHTML(st.ayat)}
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-bold text-indigo-700">💬 Soalan: ${escapeHTML(st.soalan)}</span>
+            <button onclick='speakMalay(${JSON.stringify(st.ayat)})' class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+              🔊 Baca Cerita
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function addBacaanCard() {
+      if (!isTeacherMode) return;
+      const umur = document.getElementById("add-bac-umur").value;
+      const suku1 = document.getElementById("add-bac-suku1").value.trim();
+      const suku2 = document.getElementById("add-bac-suku2").value.trim();
+      const ikon = document.getElementById("add-bac-ikon").value.trim() || "📖";
+      const ayat = document.getElementById("add-bac-ayat").value.trim();
+      if (!suku1 || !ayat) return;
+
+      const perkataan = (suku1 + suku2).replace(/-/g, "");
+      portalExtras.bacaanCards = [{ id: Date.now(), umur, suku1, suku2, perkataan, ikon, ayat }, ...(portalExtras.bacaanCards || [])];
+      document.getElementById("add-bac-suku1").value = "";
+      document.getElementById("add-bac-suku2").value = "";
+      document.getElementById("add-bac-ikon").value = "";
+      document.getElementById("add-bac-ayat").value = "";
+      await persistExtras();
+      renderBacaanGallery();
+      showToast("Kad bacaan awal berjaya ditambah!", "📖");
+    }
+
+    async function deleteBacaanCard(id) {
+      if (!isTeacherMode) return;
+      portalExtras.bacaanCards = (portalExtras.bacaanCards || []).filter(c => Number(c.id) !== Number(id));
+      await persistExtras();
+      renderBacaanGallery();
+      showToast("Kad bacaan dipadam.", "🗑️");
+    }
+
+    function toggleOprForm() {
+      if (!isTeacherMode) return;
+      document.getElementById("opr-form-box").classList.toggle("hidden");
+    }
+
+    function handleOprImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById("opr-img-data").value = canvas.toDataURL("image/jpeg", 0.72);
+          showToast("Gambar OPR sedia dimuatkan!", "🖼️");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveNewOpr() {
+      if (!isTeacherMode) return;
+      const tajuk = document.getElementById("opr-tajuk").value.trim();
+      if (!tajuk) {
+        showToast("Sila masukkan tajuk program OPR.", "⚠️");
+        return;
+      }
+      const newOpr = {
+        id: Date.now(),
+        tajuk,
+        tarikh: document.getElementById("opr-tarikh").value.trim() || new Date().toLocaleDateString("ms-MY"),
+        kategori: document.getElementById("opr-kategori").value.trim() || "Prasekolah SKTB",
+        tempat: document.getElementById("opr-tempat").value.trim() || "Kelas Qurratu A'yun",
+        objektif: document.getElementById("opr-objektif").value.trim() || "-",
+        ringkasan: document.getElementById("opr-ringkasan").value.trim() || "-",
+        impak: document.getElementById("opr-impak").value.trim() || "-",
+        gambar: document.getElementById("opr-img-data").value || document.getElementById("opr-img-url").value.trim(),
+        linkLuar: document.getElementById("opr-link").value.trim()
+      };
+
+      portalExtras.oprList = [newOpr, ...(portalExtras.oprList || [])];
+      ["opr-tajuk", "opr-tarikh", "opr-objektif", "opr-ringkasan", "opr-impak", "opr-img-url", "opr-img-data", "opr-link"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const fileEl = document.getElementById("opr-img-file");
+      if (fileEl) fileEl.value = "";
+
+      await persistExtras();
+      renderOprList();
+      toggleOprForm();
+      showToast("Laporan OPR berjaya diterbitkan!", "📄");
+    }
+
+    async function deleteOpr(id) {
+      if (!isTeacherMode) return;
+      portalExtras.oprList = (portalExtras.oprList || []).filter(o => Number(o.id) !== Number(id));
+      await persistExtras();
+      renderOprList();
+      showToast("OPR dipadam.", "🗑️");
+    }
+
+    function renderOprList() {
+      const list = Array.isArray(portalExtras.oprList) ? portalExtras.oprList : [];
+      const grid = document.getElementById("opr-list-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-slate-400">Belum ada laporan OPR diterbitkan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(o => {
+        const imgUrl = safeUrl(o.gambar);
+        const extUrl = safeUrl(o.linkLuar);
+        return `
+          <div class="bento-card rounded-3xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              ${imgUrl
+                ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(o.tajuk)}" class="w-full h-40 object-cover border-b border-slate-100">`
+                : `<div class="w-full h-32 bg-gradient-to-br from-indigo-50 via-sky-50 to-amber-50 border-b border-slate-100 flex items-center justify-center text-4xl">📄</div>`
+              }
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHTML(o.kategori)}</span>
+                  ${isTeacherMode ? `<button onclick="deleteOpr(${Number(o.id)})" class="text-[11px] text-rose-500 font-bold cursor-pointer">Padam</button>` : ""}
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${escapeHTML(o.tajuk)}</h3>
+                <p class="text-[11px] font-semibold text-slate-400">📅 ${escapeHTML(o.tarikh)} • 📍 ${escapeHTML(o.tempat)}</p>
+                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${escapeHTML(o.ringkasan)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex gap-2">
+              <button onclick="openOprModal(${Number(o.id)})" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition">
+                👁️ Papar & Cetak OPR
+              </button>
+              ${extUrl ? `<a href="${escapeHTML(extUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold">Fail ↗</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openOprModal(id) {
+      const item = (portalExtras.oprList || []).find(o => Number(o.id) === Number(id));
+      if (!item) return;
+      const schoolName = document.getElementById("hero-school-name")?.textContent || "Prasekolah SK Tengku Bariah";
+      const teacherName = document.getElementById("hero-teacher")?.textContent || "Guru Prasekolah";
+      const ppmName = document.getElementById("hero-ppm")?.textContent || "PPM Prasekolah";
+      const imgUrl = safeUrl(item.gambar);
+
+      document.getElementById("opr-print-content").innerHTML = `
+        <div class="border-2 border-indigo-900 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="text-center border-b-2 border-indigo-900/20 pb-3">
+            <p class="text-[11px] font-extrabold tracking-widest text-indigo-700 uppercase">ONE PAGE REPORT (OPR) • KURIKULUM KP2026</p>
+            <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">${escapeHTML(schoolName)}</h2>
+            <p class="text-xs font-semibold text-slate-500">Kelas Qurratu A'yun • Laporan Aktiviti Rasmi Prasekolah</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div><span class="font-bold text-slate-500">Nama Program:</span> <strong class="text-slate-900">${escapeHTML(item.tajuk)}</strong></div>
+            <div><span class="font-bold text-slate-500">Tarikh / Masa:</span> <strong class="text-slate-900">${escapeHTML(item.tarikh)}</strong></div>
+            <div><span class="font-bold text-slate-500">Anjuran / Unit:</span> <strong class="text-slate-900">${escapeHTML(item.kategori)}</strong></div>
+            <div><span class="font-bold text-slate-500">Tempat / Sasaran:</span> <strong class="text-slate-900">${escapeHTML(item.tempat)}</strong></div>
+          </div>
+
+          <div class="space-y-3 text-xs leading-relaxed">
+            <div class="p-3 rounded-xl border border-slate-200">
+              <p class="font-extrabold text-indigo-900 uppercase mb-1">1. Objektif Program</p>
+              <p class="text-slate-700">${escapeHTML(item.objektif)}</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <p class="font-extrabold text-indigo-900 uppercase mb-1">2. Ringkasan Pelaksanaan Aktiviti</p>
+              <p class="text-slate-700">${escapeHTML(item.ringkasan)}</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <p class="font-extrabold text-indigo-900 uppercase mb-1">3. Impak & Refleksi</p>
+              <p class="text-slate-700">${escapeHTML(item.impak)}</p>
+            </div>
+          </div>
+
+          ${imgUrl ? `
+            <div class="rounded-xl overflow-hidden border border-slate-200">
+              <p class="bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600 uppercase">4. Lensa Aktiviti</p>
+              <img src="${escapeHTML(imgUrl)}" alt="Gambar OPR" class="w-full max-h-64 object-cover">
+            </div>
+          ` : ""}
+
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4 text-[11px] text-slate-600">
+            <div>
+              <p class="font-bold text-slate-800">Disediakan oleh:</p>
+              <p class="mt-4 font-semibold">${escapeHTML(teacherName)}</p>
+              <p class="text-slate-400">Guru Prasekolah</p>
+            </div>
+            <div>
+              <p class="font-bold text-slate-800">Disokong / Dibantu oleh:</p>
+              <p class="mt-4 font-semibold">${escapeHTML(ppmName)}</p>
+              <p class="text-slate-400">Pembantu Pengurusan Murid (PPM)</p>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("opr-modal").classList.remove("hidden");
+    }
+
+    function closeOprModal() {
+      document.getElementById("opr-modal").classList.add("hidden");
+    }
 
     function getDayNames() {
       return schoolDaysGroup === "A"
@@ -763,8 +1628,8 @@
         const isActive = w === activeMenuWeek;
         btn.textContent = isActive ? `Minggu ${w} ★` : `Minggu ${w}`;
         btn.className = isViewing
-          ? "wk-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer"
-          : "wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer";
+          ? "wk-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition"
+          : "wk-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer transition";
       }
 
       const weekData = menuSchedule[viewingMenuWeek] || defaultKpmMenu[viewingMenuWeek];
@@ -772,20 +1637,20 @@
         const item = weekData[idx] || { sarapan: "-", rehat: "-" };
         const isTodayCard = (viewingMenuWeek === activeMenuWeek) && (idx === todayIdx);
         return `
-          <div class="p-4 rounded-2xl border ${isTodayCard ? 'bg-indigo-50/70 border-indigo-400 ring-2 ring-indigo-300/60' : 'bg-white border-slate-100'} flex flex-col justify-between gap-3">
+          <div class="bento-card p-4 rounded-2xl border ${isTodayCard ? 'bg-gradient-to-b from-indigo-50 to-white border-indigo-400 ring-2 ring-indigo-300/60 shadow-md' : 'bg-white border-slate-100'} flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-1 mb-2.5">
-                <h3 class="font-extrabold text-sm ${isTodayCard ? 'text-indigo-800' : 'text-slate-900'}">${escapeHTML(dayName)}</h3>
+                <h3 class="font-display font-bold text-base ${isTodayCard ? 'text-indigo-800' : 'text-slate-900'}">${escapeHTML(dayName)}</h3>
                 ${isTodayCard ? '<span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">Hari Ini</span>' : ''}
               </div>
               <div class="space-y-2.5">
-                <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-100">
+                <div class="p-2.5 rounded-xl bg-amber-50/85 border border-amber-100">
                   <p class="text-[10px] font-extrabold text-amber-800 uppercase">☀️ Sarapan (8:00 PG)</p>
-                  <p class="text-xs text-slate-700 font-medium mt-0.5 leading-snug">${escapeHTML(item.sarapan)}</p>
+                  <p class="text-xs text-slate-700 font-medium mt-1 leading-snug">${escapeHTML(item.sarapan)}</p>
                 </div>
-                <div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-100">
+                <div class="p-2.5 rounded-xl bg-sky-50/85 border border-sky-100">
                   <p class="text-[10px] font-extrabold text-sky-800 uppercase">🍱 Rehat / Berat (10:00 PG)</p>
-                  <p class="text-xs text-slate-700 font-medium mt-0.5 leading-snug">${escapeHTML(item.rehat)}</p>
+                  <p class="text-xs text-slate-700 font-medium mt-1 leading-snug">${escapeHTML(item.rehat)}</p>
                 </div>
               </div>
             </div>
@@ -825,7 +1690,7 @@
       const el = document.getElementById(elId);
       if (!el) return;
       const end = Number(target) || 0;
-      const duration = 600;
+      const duration = 650;
       const startTime = performance.now();
 
       function step(now) {
@@ -865,13 +1730,14 @@
 
       const visitorMsgs = [
         "Hai! Saya RoboPra 🤖 Selamat datang ke Prasekolah SK Tengku Bariah!",
-        "Kelas Qurratu A'yun ikut Menu Standard KPM 4 minggu yang berkhasiat! 🍎",
-        "Waktu rehat pukul 10:00 pagi ada makan berat, buah & air kosong! 🍱💧",
+        "Jom cuba tab Bacaan Awal untuk dengar sebutan suku kata 5 & 6 tahun! 📖🔊",
+        "Lihat Visi, Misi & Video Montaj Prasekolah di tab Profil & Montaj! 🎬",
         "Jangan risau, data murid di sini dilindungi privasi PDPA! 🛡️"
       ];
       const teacherMsgs = [
-        "Hai Cikgu! Minggu menu & kehadiran disimpan terus ke pelayan! 💾",
+        "Hai Cikgu! Cikgu boleh tambah OPR, Video Montaj & Kad Bacaan terus di sini! 💾",
         "Hebat! Anak-anak Kelas Qurratu A'yun semakin cemerlang! 🌟",
+        "Tip pantas: Guna butang 'Tanda Semua Hadir' di tab Kehadiran! ✅",
         "Ingat tekan Log Keluar apabila selesai bertugas ya Cikgu! 🔐"
       ];
 
@@ -950,6 +1816,7 @@
       startAutoLock();
       syncSecurityUI();
       sayRobot("Selamat bertugas! Mod Guru kini aktif. 🌟");
+      showToast("Mod Guru berjaya diaktifkan!", "🔓");
       await loadAllData();
     }
 
@@ -962,6 +1829,7 @@
       }
       syncSecurityUI();
       sayRobot("Skrin dikunci ke Mod Pelawat (Privasi PDPA). 🛡️");
+      showToast("Sesi dikunci ke Mod Pelawat.", "🛡️");
       await loadSummaryAndStudents();
     }
 
@@ -970,11 +1838,16 @@
       lockCountdown = 180;
       const timerEl = document.getElementById("autolock-timer");
       timerEl.classList.remove("hidden");
-      timerEl.textContent = `Kunci automatik: ${lockCountdown}s`;
+      timerEl.textContent = `⏱️ Kunci auto: ${lockCountdown}s`;
 
       lockInterval = setInterval(() => {
         lockCountdown--;
-        timerEl.textContent = `Kunci automatik: ${lockCountdown}s`;
+        timerEl.textContent = `⏱️ Kunci auto: ${lockCountdown}s`;
+        if (lockCountdown <= 30) {
+          timerEl.className = "px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-400/50 text-rose-200 font-bold tabular-nums animate-pulse";
+        } else {
+          timerEl.className = "px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-bold tabular-nums";
+        }
         if (lockCountdown <= 0) {
           lockTeacherMode();
         }
@@ -999,22 +1872,33 @@
       const tetapanLocked = document.getElementById("tetapan-locked");
       const tetapanUnlocked = document.getElementById("tetapan-unlocked");
 
+      const montajQuick = document.getElementById("montaj-teacher-quick");
+      const kepTeacher = document.getElementById("keperluan-teacher-box");
+      const bacTeacher = document.getElementById("bacaan-teacher-box");
+      const oprAddBtn = document.getElementById("opr-add-toggle-btn");
+      const oprFormBox = document.getElementById("opr-form-box");
+
       if (isTeacherMode) {
         bannerText.textContent = "Mod Guru Aktif — Disambung secara selamat ke pangkalan data sekolah.";
-        indicator.className = "w-2.5 h-2.5 rounded-full bg-amber-400 live-dot";
+        indicator.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400";
         btn.textContent = "🔒 Log Keluar";
-        btn.className = "px-3.5 py-1 rounded-lg font-bold bg-rose-500 hover:bg-rose-400 text-white transition cursor-pointer shadow-sm";
+        btn.className = "px-3.5 py-1.5 rounded-xl font-bold bg-rose-500 hover:bg-rose-400 text-white transition cursor-pointer shadow-sm active:scale-95";
         noteLocked.classList.add("hidden");
         noteGroup.classList.remove("hidden");
         muridLocked.classList.add("hidden");
         muridUnlocked.classList.remove("hidden");
         tetapanLocked.classList.add("hidden");
         tetapanUnlocked.classList.remove("hidden");
+        montajQuick.classList.remove("hidden");
+        kepTeacher.classList.remove("hidden");
+        bacTeacher.classList.remove("hidden");
+        oprAddBtn.classList.remove("hidden");
+        document.querySelectorAll(".teacher-only").forEach(el => el.classList.remove("hidden"));
       } else {
         bannerText.textContent = "Mod Pelawat (Privasi PDPA Aktif) — Pelayan hanya menghantar statistik umum.";
-        indicator.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot";
+        indicator.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400";
         btn.textContent = "🔓 Log Masuk Guru";
-        btn.className = "px-3.5 py-1 rounded-lg font-bold bg-amber-400 hover:bg-amber-300 text-indigo-950 transition cursor-pointer shadow-sm";
+        btn.className = "px-3.5 py-1.5 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-indigo-950 transition cursor-pointer shadow-sm active:scale-95";
         timerEl.classList.add("hidden");
         noteLocked.classList.remove("hidden");
         noteGroup.classList.add("hidden");
@@ -1022,7 +1906,17 @@
         muridUnlocked.classList.add("hidden");
         tetapanLocked.classList.remove("hidden");
         tetapanUnlocked.classList.add("hidden");
+        montajQuick.classList.add("hidden");
+        kepTeacher.classList.add("hidden");
+        bacTeacher.classList.add("hidden");
+        oprAddBtn.classList.add("hidden");
+        oprFormBox.classList.add("hidden");
+        document.querySelectorAll(".teacher-only").forEach(el => el.classList.add("hidden"));
       }
+
+      renderProfilAndMontaj();
+      renderBacaanGallery();
+      renderOprList();
     }
 
     async function loadAllData() {
@@ -1051,10 +1945,17 @@
         if (cfg.menu_schedule && typeof cfg.menu_schedule === "object") {
           menuSchedule = cfg.menu_schedule;
         }
+        if (cfg.portal_extras && typeof cfg.portal_extras === "object") {
+          portalExtras = { ...JSON.parse(JSON.stringify(defaultExtras)), ...cfg.portal_extras };
+          try { localStorage.setItem(EXTRAS_STORAGE_KEY, JSON.stringify(portalExtras)); } catch (e) {}
+        }
       }
 
       populateDayOptions();
       renderMenuViews();
+      renderProfilAndMontaj();
+      renderBacaanGallery();
+      renderOprList();
 
       const { data: ann } = await sb.from("announcements").select("*").order("id", { ascending: false }).limit(10);
       if (ann) {
@@ -1074,8 +1975,10 @@
         animateNumber("kpi-total", sum.total, "");
         document.getElementById("kpi-sub-class").textContent = filterVal === "semua" ? "Kelas Qurratu A'yun (Semua)" : "Qurratu A'yun • " + filterVal;
         animateNumber("kpi-att", sum.pct, "%");
+        document.getElementById("kpi-att-bar").style.width = Math.min(100, Number(sum.pct) || 0) + "%";
         document.getElementById("kpi-att-detail").textContent = `${sum.present} daripada ${sum.total} murid hadir`;
         animateNumber("kpi-kp", sum.avg_kp, "%");
+        document.getElementById("kpi-kp-bar").style.width = Math.min(100, Number(sum.avg_kp) || 0) + "%";
 
         document.getElementById("hero-ring").setAttribute("stroke-dasharray", `${sum.pct}, 100`);
         document.getElementById("hero-ring-text").textContent = sum.pct + "%";
@@ -1100,6 +2003,7 @@
       trendChart.data.datasets[0].data = trendScores[filterVal] || trendScores.semua;
       trendChart.update();
       renderKpChart();
+      renderStaticWidgets();
     }
 
     async function setStudentStatus(id, newStatus) {
@@ -1112,6 +2016,22 @@
           launchSparkles(r.left + 30, r.top + 30);
         }
       }
+      showToast(`Status dikemas kini: ${newStatus}`, newStatus === "Hadir" ? "✅" : "📝");
+      await loadSummaryAndStudents();
+    }
+
+    async function markAllPresent() {
+      if (!isTeacherMode || !sb) return;
+      const filterVal = document.getElementById("class-filter").value;
+      const list = filterVal === "semua" ? students : students.filter(s => s.umur === filterVal);
+      const idsToUpdate = list.filter(s => s.status !== "Hadir").map(s => Number(s.id));
+      if (!idsToUpdate.length) {
+        showToast("Semua murid dalam paparan sudah bertanda Hadir!", "🌟");
+        return;
+      }
+      await sb.from("students").update({ status: "Hadir" }).in("id", idsToUpdate);
+      launchSparkles(window.innerWidth / 2, window.innerHeight / 3);
+      showToast(`${idsToUpdate.length} murid ditanda Hadir!`, "✅");
       await loadSummaryAndStudents();
     }
 
@@ -1129,6 +2049,12 @@
       activeMenuWeek = Number(document.getElementById("set-active-week").value) || 1;
       viewingMenuWeek = activeMenuWeek;
       schoolDaysGroup = document.getElementById("set-days-group").value || "A";
+
+      portalExtras.visi = document.getElementById("set-visi").value.trim() || defaultExtras.visi;
+      const misiLines = document.getElementById("set-misi").value.split("\n").map(s => s.trim()).filter(Boolean);
+      portalExtras.misi = misiLines.length ? misiLines : defaultExtras.misi;
+      portalExtras.latarBelakang = document.getElementById("set-latar").value.trim() || defaultExtras.latarBelakang;
+      portalExtras.videoUrl = document.getElementById("set-video-url").value.trim();
 
       const todayIdx = getTodaySchoolDayIndex();
       const showIdx = todayIdx >= 0 ? todayIdx : 0;
@@ -1148,13 +2074,15 @@
       };
 
       await sb.from("school_settings").update(fullPayload).eq("id", 1);
+      await persistExtras();
 
       const toast = document.getElementById("save-toast");
-      toast.textContent = "✅ Semua tetapan & Menu 4 Minggu berjaya disimpan ke pangkalan data!";
+      toast.textContent = "✅ Semua tetapan, profil & Menu 4 Minggu berjaya disimpan!";
       await loadAllData();
       toast.classList.remove("hidden");
       launchSparkles(window.innerWidth / 2, window.innerHeight / 2);
-      sayRobot("Yay! Tetapan & menu KPM berjaya dikemas kini! 🎉");
+      sayRobot("Yay! Tetapan, profil & menu KPM berjaya dikemas kini! 🎉");
+      showToast("Semua tetapan & profil berjaya disimpan!", "💾");
       setTimeout(() => toast.classList.add("hidden"), 3500);
     }
 
@@ -1172,12 +2100,14 @@
       document.getElementById("add-nama").value = "";
       document.getElementById("add-alahan").value = "Tiada";
       sayRobot("Murid baharu berjaya didaftarkan! 🎒✨");
+      showToast(`Murid ${nama} berjaya didaftarkan!`, "🎒");
       await loadSummaryAndStudents();
     }
 
     async function deleteStudent(id) {
       if (!isTeacherMode || !sb) return;
       await sb.from("students").delete().eq("id", id);
+      showToast("Rekod murid dipadam.", "🗑️");
       await loadSummaryAndStudents();
     }
 
@@ -1190,12 +2120,14 @@
       await sb.from("announcements").insert([{ masa, teks }]);
       input.value = "";
       sayRobot("Hebahan rasmi telah disiarkan! 📢");
+      showToast("Hebahan rasmi berjaya disiarkan!", "📢");
       await loadAllData();
     }
 
     async function deleteAnnouncement(id) {
       if (!isTeacherMode || !sb) return;
       await sb.from("announcements").delete().eq("id", id);
+      showToast("Hebahan dipadam.", "🗑️");
       await loadAllData();
     }
 
@@ -1217,22 +2149,45 @@
             label: "Penguasaan (%)",
             data,
             backgroundColor: currentChartType === "radar"
-              ? "rgba(79, 70, 229, 0.2)"
+              ? "rgba(79, 70, 229, 0.22)"
               : ["#0ea5e9", "#10b981", "#f59e0b", "#6366f1", "#ec4899", "#8b5cf6"],
-            borderColor: "#4f46e5",
-            borderWidth: 2,
-            borderRadius: currentChartType === "bar" ? 8 : 0,
-            pointBackgroundColor: "#4f46e5"
+            borderColor: currentChartType === "radar" ? "#4f46e5" : "transparent",
+            borderWidth: currentChartType === "radar" ? 2.5 : 0,
+            borderRadius: currentChartType === "bar" ? 10 : 0,
+            pointBackgroundColor: "#4f46e5",
+            pointBorderColor: "#ffffff",
+            pointBorderWidth: 2,
+            pointRadius: 4
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           animation: { duration: 900, easing: "easeOutQuart" },
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#1e1b4b",
+              padding: 10,
+              cornerRadius: 10,
+              callbacks: { label: c => ` Penguasaan: ${c.raw}%` }
+            }
+          },
           scales: currentChartType === "radar"
-            ? { r: { min: 50, max: 100, ticks: { stepSize: 10, backdropColor: "transparent" } } }
-            : { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } } }
+            ? {
+                r: {
+                  min: 50,
+                  max: 100,
+                  grid: { color: "rgba(99, 102, 241, 0.12)" },
+                  angleLines: { color: "rgba(99, 102, 241, 0.12)" },
+                  pointLabels: { font: { family: "Plus Jakarta Sans", size: 11, weight: "600" }, color: "#334155" },
+                  ticks: { stepSize: 10, backdropColor: "transparent", color: "#94a3b8", font: { size: 10 } }
+                }
+              }
+            : {
+                x: { grid: { display: false }, ticks: { font: { size: 11, weight: "600" }, color: "#475569" } },
+                y: { beginAtZero: true, max: 100, grid: { color: "rgba(148, 163, 184, 0.15)" }, ticks: { callback: v => v + "%" } }
+              }
         }
       });
     }
@@ -1240,15 +2195,19 @@
     function switchChartType(type) {
       currentChartType = type;
       document.getElementById("btn-radar").className = type === "radar"
-        ? "px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer"
-        : "px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 cursor-pointer";
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-indigo-700 cursor-pointer transition";
       document.getElementById("btn-bar").className = type === "bar"
-        ? "px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer"
-        : "px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 cursor-pointer";
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-indigo-700 cursor-pointer transition";
       renderKpChart();
     }
 
     const trendCtx = document.getElementById("trendChart").getContext("2d");
+    const trendGrad = trendCtx.createLinearGradient(0, 0, 0, 260);
+    trendGrad.addColorStop(0, "rgba(14, 165, 233, 0.34)");
+    trendGrad.addColorStop(1, "rgba(14, 165, 233, 0.0)");
+
     const trendChart = new Chart(trendCtx, {
       type: "line",
       data: {
@@ -1256,52 +2215,117 @@
         datasets: [{
           label: "Kehadiran (%)",
           data: trendScores.semua,
-          borderColor: "#0ea5e9",
-          backgroundColor: "rgba(14, 165, 233, 0.14)",
+          borderColor: "#0284c7",
+          borderWidth: 3,
+          backgroundColor: trendGrad,
           fill: true,
-          tension: 0.38,
+          tension: 0.4,
           pointRadius: 5,
-          pointBackgroundColor: "#0284c7"
+          pointHoverRadius: 7,
+          pointBackgroundColor: "#0ea5e9",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 2
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 900 },
-        plugins: { legend: { display: false } },
-        scales: { y: { min: 75, max: 100, ticks: { callback: v => v + "%" } } }
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#1e1b4b",
+            padding: 10,
+            cornerRadius: 10,
+            callbacks: { label: c => ` Kehadiran: ${c.raw}%` }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11, weight: "600" }, color: "#475569" } },
+          y: { min: 75, max: 100, grid: { color: "rgba(148, 163, 184, 0.16)" }, ticks: { callback: v => v + "%" } }
+        }
       }
     });
+
+    function setStatusFilter(val) {
+      statusFilter = val;
+      document.querySelectorAll(".sf-btn").forEach(b => {
+        b.className = "sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-indigo-50 cursor-pointer";
+      });
+      const activeBtn = document.getElementById("sf-" + val);
+      if (activeBtn) {
+        activeBtn.className = "sf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer shadow-sm";
+      }
+      renderStudentTable();
+    }
+
+    function getAvatarColor(name) {
+      const palette = [
+        "bg-sky-100 text-sky-700",
+        "bg-emerald-100 text-emerald-700",
+        "bg-amber-100 text-amber-700",
+        "bg-violet-100 text-violet-700",
+        "bg-pink-100 text-pink-700"
+      ];
+      let sum = 0;
+      for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+      return palette[sum % palette.length];
+    }
 
     function renderStudentTable() {
       const filterVal = document.getElementById("class-filter").value;
       const list = filterVal === "semua" ? students : students.filter(s => s.umur === filterVal);
       const q = (document.getElementById("search-input")?.value || "").toLowerCase();
-      const filtered = list.filter(s =>
-        s.nama.toLowerCase().includes(q) || s.kod_murid.toLowerCase().includes(q)
-      );
+      const filtered = list.filter(s => {
+        const matchQuery = s.nama.toLowerCase().includes(q) || s.kod_murid.toLowerCase().includes(q);
+        const matchStatus = statusFilter === "semua" || s.status === statusFilter;
+        return matchQuery && matchStatus;
+      });
 
       const tbody = document.getElementById("student-table-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400 font-medium">Tiada rekod murid sepadan dengan carian / penapis.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = filtered.map(s => {
         const numId = Number(s.id);
+        const initial = escapeHTML((s.nama || "M").trim().charAt(0).toUpperCase());
+        const avatarCls = getAvatarColor(s.nama || "");
+        const kpVal = Math.max(0, Math.min(100, Number(s.kp_score) || 0));
         return `
-          <tr class="hover:bg-indigo-50/40 transition">
-            <td class="px-4 py-3">
-              <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded mr-2">${escapeHTML(s.kod_murid)}</span>
-              <span class="font-semibold text-slate-800">${escapeHTML(s.nama)}</span>
-            </td>
-            <td class="px-4 py-3 text-slate-600">${escapeHTML(s.umur)}</td>
-            <td class="px-4 py-3">
-              <div class="flex flex-wrap gap-1">
-                <button onclick="setStudentStatus(${numId}, 'Hadir')" class="px-2 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${s.status === 'Hadir' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200'}">Hadir</button>
-                <button onclick="setStudentStatus(${numId}, 'Sakit')" class="px-2 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${s.status === 'Sakit' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">Sakit</button>
-                <button onclick="setStudentStatus(${numId}, 'Tidak Hadir')" class="px-2 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${s.status === 'Tidak Hadir' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">Tidak Hadir</button>
+          <tr class="hover:bg-indigo-50/45 transition">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full ${avatarCls} flex items-center justify-center font-extrabold text-sm flex-shrink-0">${initial}</span>
+                <div>
+                  <p class="font-bold text-slate-800 leading-tight">${escapeHTML(s.nama)}</p>
+                  <span class="inline-block mt-0.5 text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHTML(s.kod_murid)}</span>
+                </div>
               </div>
             </td>
-            <td class="px-4 py-3 text-xs">
-              <span class="${s.alahan !== 'Tiada' ? 'text-rose-600 font-bold' : 'text-slate-400'}">${escapeHTML(s.alahan)}</span>
+            <td class="px-4 py-3.5 text-slate-600 font-medium">${escapeHTML(s.umur)}</td>
+            <td class="px-4 py-3.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setStudentStatus(${numId}, 'Hadir')" class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${s.status === 'Hadir' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-300'}">Hadir</button>
+                <button onclick="setStudentStatus(${numId}, 'Sakit')" class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${s.status === 'Sakit' ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-amber-300'}">Sakit</button>
+                <button onclick="setStudentStatus(${numId}, 'Tidak Hadir')" class="px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer transition ${s.status === 'Tidak Hadir' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'}">Tidak Hadir</button>
+              </div>
             </td>
-            <td class="px-4 py-3 font-bold text-indigo-600">${Number(s.kp_score)}%</td>
+            <td class="px-4 py-3.5 text-xs">
+              ${s.alahan !== 'Tiada'
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold">⚠️ ${escapeHTML(s.alahan)}</span>`
+                : `<span class="text-slate-400 font-medium">Tiada</span>`
+              }
+            </td>
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-2 min-w-[110px]">
+                <div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-indigo-500 to-sky-400 h-2 rounded-full" style="width: ${kpVal}%"></div>
+                </div>
+                <span class="font-bold text-indigo-700 text-xs tabular-nums">${kpVal}%</span>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
@@ -1311,7 +2335,7 @@
       const box = document.getElementById("manage-student-list");
       if (!box) return;
       box.innerHTML = students.map(s => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-100 text-xs">
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-100 text-xs hover:border-indigo-200 transition">
           <div>
             <span class="font-bold text-slate-800">${escapeHTML(s.nama)}</span>
             <span class="text-slate-400 ml-1">(${escapeHTML(s.umur)})</span>
@@ -1323,68 +2347,120 @@
 
     function renderAnnouncements() {
       const box = document.getElementById("announcement-list");
+      if (!announcements.length) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-400">Belum ada hebahan terkini.</div>`;
+        return;
+      }
       box.innerHTML = announcements.map(a => `
-        <div class="p-3 rounded-2xl bg-indigo-50/50 border border-indigo-100/70 flex items-start justify-between gap-2">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50/75 to-white border border-indigo-100/80 flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold text-indigo-700">${escapeHTML(a.masa)}</span>
-            <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escapeHTML(a.teks)}</p>
+            <span class="inline-block text-[10px] font-extrabold text-indigo-700 bg-indigo-100/70 px-2 py-0.5 rounded-full">🕒 ${escapeHTML(a.masa)}</span>
+            <p class="text-xs text-slate-700 font-medium mt-1.5 leading-relaxed">${escapeHTML(a.teks)}</p>
           </div>
-          ${isTeacherMode ? `<button onclick="deleteAnnouncement(${Number(a.id)})" class="text-[11px] text-rose-500 font-bold cursor-pointer">Padam</button>` : ""}
+          ${isTeacherMode ? `<button onclick="deleteAnnouncement(${Number(a.id)})" class="text-[11px] text-rose-500 hover:text-rose-700 font-bold cursor-pointer px-2 py-0.5 rounded-lg hover:bg-rose-50">Padam</button>` : ""}
         </div>
       `).join("");
     }
 
-    function renderStaticWidgets() {
-      const schedule = [
-        { masa: "08:00 - 08:20", aktiviti: "Perbualan Awal & Sarapan Ringan", status: "Selesai", warna: "bg-emerald-50 text-emerald-700" },
-        { masa: "08:20 - 09:20", aktiviti: "Aktiviti Pembelajaran (Kognitif)", status: "Selesai", warna: "bg-emerald-50 text-emerald-700" },
-        { masa: "09:20 - 10:00", aktiviti: "Aktiviti Fizikal & Motor Kasar", status: "Sedang Berjalan", warna: "bg-amber-50 text-amber-700" },
-        { masa: "10:00 - 10:40", aktiviti: "Waktu Rehat (Makan Berat KPM)", status: "Seterusnya", warna: "bg-indigo-50 text-indigo-600" }
+    function renderDailySchedule() {
+      const now = new Date();
+      const minsNow = now.getHours() * 60 + now.getMinutes();
+
+      const slots = [
+        { start: 480, end: 500, masa: "08:00 - 08:20", ikon: "☀️", aktiviti: "Perbualan Awal & Sarapan Ringan" },
+        { start: 500, end: 560, masa: "08:20 - 09:20", ikon: "🧠", aktiviti: "Aktiviti Pembelajaran (Kognitif)" },
+        { start: 560, end: 600, masa: "09:20 - 10:00", ikon: "🏃", aktiviti: "Aktiviti Fizikal & Motor Kasar" },
+        { start: 600, end: 640, masa: "10:00 - 10:40", ikon: "🍱", aktiviti: "Waktu Rehat (Makan Berat KPM)" },
+        { start: 640, end: 710, masa: "10:40 - 11:50", ikon: "🎨", aktiviti: "Pembelajaran Bersepadu & Kreativiti" },
+        { start: 710, end: 720, masa: "11:50 - 12:00", ikon: "👋", aktiviti: "Aktiviti Penutup & Refleksi" }
       ];
-      document.getElementById("daily-schedule").innerHTML = schedule.map(item => `
-        <div class="p-3.5 rounded-2xl bg-white border border-slate-100 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-bold text-slate-400">${item.masa}</p>
-            <p class="text-sm font-bold text-slate-800">${item.aktiviti}</p>
+
+      const container = document.getElementById("daily-schedule");
+      if (!container) return;
+
+      container.innerHTML = slots.map(item => {
+        let status = "Akan Datang";
+        let badgeCls = "bg-slate-100 text-slate-600";
+        let cardCls = "bg-white border-slate-100";
+
+        if (minsNow >= item.end) {
+          status = "Selesai";
+          badgeCls = "bg-emerald-50 text-emerald-700 border border-emerald-200/60";
+        } else if (minsNow >= item.start && minsNow < item.end) {
+          status = "● Sedang Berjalan";
+          badgeCls = "bg-amber-100 text-amber-800 border border-amber-300 animate-pulse";
+          cardCls = "bg-gradient-to-br from-amber-50/70 to-white border-amber-300 ring-2 ring-amber-200/60 shadow-sm";
+        } else if (minsNow < item.start && minsNow >= item.start - 40) {
+          status = "Seterusnya";
+          badgeCls = "bg-indigo-50 text-indigo-700 border border-indigo-200/60";
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl border ${cardCls} flex items-center justify-between gap-2.5 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-base flex-shrink-0">${item.ikon}</span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-slate-400 tabular-nums">${item.masa}</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${item.aktiviti}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap ${badgeCls}">${status}</span>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${item.warna}">${item.status}</span>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function renderStaticWidgets() {
+      renderDailySchedule();
 
       const allocations = [
-        { nama: "Aktiviti Pembelajaran", minit: 550, warna: "bg-indigo-500" },
-        { nama: "Rehat (Makan Berat)", minit: 200, warna: "bg-amber-400" },
-        { nama: "Aktiviti Fizikal", minit: 150, warna: "bg-sky-500" },
-        { nama: "Pendidikan Islam / Moral", minit: 120, warna: "bg-emerald-500" },
-        { nama: "Perbualan Awal", minit: 100, warna: "bg-violet-500" },
-        { nama: "Aktiviti Penutup", minit: 50, warna: "bg-rose-400" },
-        { nama: "Baca Bersama", minit: 30, warna: "bg-cyan-500" }
+        { nama: "Aktiviti Pembelajaran", minit: 550, warna: "from-indigo-500 to-blue-500" },
+        { nama: "Rehat (Makan Berat)", minit: 200, warna: "from-amber-400 to-orange-400" },
+        { nama: "Aktiviti Fizikal", minit: 150, warna: "from-sky-500 to-cyan-400" },
+        { nama: "Pendidikan Islam / Moral", minit: 120, warna: "from-emerald-500 to-teal-400" },
+        { nama: "Perbualan Awal", minit: 100, warna: "from-violet-500 to-purple-400" },
+        { nama: "Aktiviti Penutup", minit: 50, warna: "from-rose-400 to-pink-400" },
+        { nama: "Baca Bersama", minit: 30, warna: "from-cyan-500 to-sky-400" }
       ];
-      document.getElementById("kp-time-bars").innerHTML = allocations.map(a => `
-        <div>
-          <div class="flex justify-between text-xs font-semibold mb-1">
-            <span class="text-slate-700">${a.nama}</span>
-            <span class="text-slate-500">${a.minit} minit</span>
+      document.getElementById("kp-time-bars").innerHTML = allocations.map(a => {
+        const pct = Math.round((a.minit / 1200) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700">${a.nama}</span>
+              <span class="text-slate-500 tabular-nums">${a.minit} min (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div class="bg-gradient-to-r ${a.warna} h-2.5 rounded-full transition-all duration-700" style="width: ${Math.max((a.minit / 1200) * 180, 6)}%"></div>
+            </div>
           </div>
-          <div class="w-full bg-slate-100 rounded-full h-2.5">
-            <div class="${a.warna} h-2.5 rounded-full" style="width: ${Math.max((a.minit / 1200) * 180, 6)}%"></div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
+      const filterVal = document.getElementById("class-filter")?.value || "semua";
+      const domainScores = kpScores[filterVal] || kpScores.semua;
       const domains = [
-        { kod: "SE", nama: "Sosioemosi", desc: "Pengurusan emosi, keyakinan diri & kemahiran sosial." },
-        { kod: "FK", nama: "Fizikal & Kesejahteraan", desc: "Motor kasar, motor halus, kesihatan & keselamatan." },
-        { kod: "PI/PM/KW", nama: "Kerohanian & Kewarganegaraan", desc: "Nilai murni, adab & semangat cintakan negara." },
-        { kod: "BM/BI/BC/BT", nama: "Bahasa & Literasi", desc: "Kemahiran komunikasi, mendengar & membaca awal." },
-        { kod: "KF", nama: "Kognitif", desc: "Penaakulan awal, matematik & penerokaan sains." },
-        { kod: "KE", nama: "Kreativiti & Estetika", desc: "Seni visual, muzik, gerakan kreatif & imaginasi." }
+        { kod: "SE", ikon: "💛", nama: "Sosioemosi", desc: "Pengurusan emosi, keyakinan diri & kemahiran sosial.", skor: domainScores[0] },
+        { kod: "FK", ikon: "🏃", nama: "Fizikal & Kesejahteraan", desc: "Motor kasar, motor halus, kesihatan & keselamatan.", skor: domainScores[1] },
+        { kod: "PI/PM/KW", ikon: "🕌", nama: "Kerohanian & Kewarganegaraan", desc: "Nilai murni, adab & semangat cintakan negara.", skor: domainScores[2] },
+        { kod: "BM/BI/BC/BT", ikon: "📖", nama: "Bahasa & Literasi", desc: "Kemahiran komunikasi, mendengar & membaca awal.", skor: domainScores[3] },
+        { kod: "KF", ikon: "🔬", nama: "Kognitif", desc: "Penaakulan awal, matematik & penerokaan sains.", skor: domainScores[4] },
+        { kod: "KE", ikon: "🎨", nama: "Kreativiti & Estetika", desc: "Seni visual, muzik, gerakan kreatif & imaginasi.", skor: domainScores[5] }
       ];
       document.getElementById("kp-domains-grid").innerHTML = domains.map(d => `
-        <div class="p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
-          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${d.kod}</span>
-          <h3 class="font-bold text-slate-900 text-sm mt-2">${d.nama}</h3>
-          <p class="text-xs text-slate-500 mt-1">${d.desc}</p>
+        <div class="bento-card p-4 rounded-2xl bg-white border border-slate-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${d.kod}</span>
+              <span class="text-base">${d.ikon}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mt-2">${d.nama}</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${d.desc}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400 font-semibold">Purata Kelas</span>
+            <span class="font-extrabold text-indigo-600 tabular-nums">${d.skor}%</span>
+          </div>
         </div>
       `).join("");
     }
@@ -1394,10 +2470,10 @@
       document.getElementById("view-" + tab).classList.remove("hidden");
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.className = "tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer";
+        btn.className = "tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer";
       });
       document.getElementById("tab-btn-" + tab).className =
-        "tab-btn flex-1 min-w-max px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/20 transition cursor-pointer";
+        "tab-btn flex-1 min-w-max px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/25 transition cursor-pointer";
     }
 
     async function initApp() {
@@ -1405,9 +2481,12 @@
       renderKpChart();
       populateDayOptions();
       renderMenuViews();
+      renderProfilAndMontaj();
+      renderBacaanGallery();
+      renderOprList();
 
       if (!SUPABASE_KEY || (!SUPABASE_KEY.startsWith("sb_") && !SUPABASE_KEY.startsWith("eyJ"))) {
-        document.getElementById("sec-status-text").textContent = "⚠️ Sila tampal Publishable Key Supabase anda pada kod (cari: TAMPAL_PUBLISHABLE_KEY_DI_SINI).";
+        document.getElementById("sec-status-text").textContent = "⚠️ Sila tampal Publishable Key Supabase anda pada kod.";
         return;
       }
 
@@ -1423,3 +2502,4 @@
   </script>
 </body>
 </html>
+```
