@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://xynkzounlhyyvvzqnnhy.supabase.co wss://xynkzounlhyyvvzqnnhy.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://www.canva.com; media-src 'self' https: data: blob:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://xynkzounlhyyvvzqnnhy.supabase.co wss://xynkzounlhyyvvzqnnhy.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://www.canva.com https://canva.link; media-src 'self' https: data: blob:;" />
   <title>Prasekolah SK Tengku Bariah — Dashboard KP2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -156,6 +155,7 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-28">
 
+    <!-- Hero Banner Utama -->
     <section class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-700 via-blue-600 to-cyan-500 text-white p-6 sm:p-8 shadow-2xl shadow-indigo-600/20 fade-in">
       <div class="absolute inset-0 hero-pattern opacity-45 pointer-events-none"></div>
       <div class="absolute -right-14 -top-16 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl pointer-events-none"></div>
@@ -229,6 +229,62 @@
               <option value="5 Tahun">Qurratu A'yun (5 Tahun)</option>
               <option value="6 Tahun">Qurratu A'yun (6 Tahun)</option>
             </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER MELINTANG PENGURUSAN: PENTADBIR • GURU • PPM -->
+    <section id="leadership-banner" class="glass-panel border border-white rounded-3xl p-4 sm:p-5 shadow-md fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm">🏛️</span>
+          <h2 class="font-display text-sm sm:text-base font-bold text-slate-900 tracking-wide">
+            Barisan Pentadbir, Guru & Pembantu Pengurusan Murid (PPM)
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Prasekolah SK Tengku Bariah</span>
+          <button onclick="switchTab('tetapan')" class="teacher-only hidden text-[11px] font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 px-3 py-1 rounded-full cursor-pointer transition">
+            ✏️ Edit Banner
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Kad Pentadbir -->
+        <div class="bento-card relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-50/90 via-white to-orange-50/60 border border-amber-200/80 p-3.5 flex items-center gap-3.5">
+          <div id="banner-pentadbir-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl font-bold shadow-md flex-shrink-0 overflow-hidden ring-2 ring-amber-200">
+            🏛️
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-amber-200/75 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Pentadbir Sekolah</span>
+            <p id="banner-pentadbir-nama" class="font-display font-bold text-slate-900 text-sm sm:text-[15px] mt-1 truncate">Guru Besar SK Tengku Bariah</p>
+            <p id="banner-pentadbir-jawatan" class="text-[11px] text-slate-500 font-medium truncate">Penaung & Pentadbiran Prasekolah</p>
+          </div>
+        </div>
+
+        <!-- Kad Guru Prasekolah -->
+        <div class="bento-card relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-50/90 via-white to-sky-50/70 border border-indigo-200/80 p-3.5 flex items-center gap-3.5">
+          <div id="banner-guru-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center text-2xl font-bold shadow-md flex-shrink-0 overflow-hidden ring-2 ring-indigo-200">
+            👩‍🏫
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wider">Guru Prasekolah</span>
+            <p id="banner-guru-nama" class="font-display font-bold text-slate-900 text-sm sm:text-[15px] mt-1 truncate">Cikgu Azima Binti Abdullah</p>
+            <p id="banner-guru-jawatan" class="text-[11px] text-slate-500 font-medium truncate">Guru Kelas Qurratu A'yun • KP2026</p>
+          </div>
+        </div>
+
+        <!-- Kad PPM -->
+        <div class="bento-card relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/60 border border-emerald-200/80 p-3.5 flex items-center gap-3.5">
+          <div id="banner-ppm-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-2xl font-bold shadow-md flex-shrink-0 overflow-hidden ring-2 ring-emerald-200">
+            🤝
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">PPM Prasekolah</span>
+            <p id="banner-ppm-nama" class="font-display font-bold text-slate-900 text-sm sm:text-[15px] mt-1 truncate">Siti Nur Fatihah Bt Muhammad Firdaus</p>
+            <p id="banner-ppm-jawatan" class="text-[11px] text-slate-500 font-medium truncate">Pembantu Pengurusan Murid</p>
           </div>
         </div>
       </div>
@@ -542,18 +598,19 @@
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-2">📄 DOKUMENTASI RASMI PRASEKOLAH</span>
             <h2 class="font-display text-2xl font-bold text-slate-900">Ruangan OPR (One Page Report)</h2>
-            <p class="text-xs text-slate-500">Koleksi laporan ringkas aktiviti Prasekolah SK Tengku Bariah — sedia dipapar & dicetak dalam format 1 muka surat (A4).</p>
+            <p class="text-xs text-slate-500">Koleksi laporan aktiviti Prasekolah SK Tengku Bariah — sedia dipapar, disunting (Edit) & dicetak dalam format 1 muka surat (A4).</p>
           </div>
-          <button onclick="toggleOprForm()" id="opr-add-toggle-btn" class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-bold shadow-md cursor-pointer">
+          <button onclick="startNewOpr()" id="opr-add-toggle-btn" class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-bold shadow-md cursor-pointer">
             ➕ Tambah OPR Baharu
           </button>
         </div>
 
-        <div id="opr-form-box" class="hidden p-5 rounded-2xl bg-indigo-50/75 border border-indigo-200 space-y-3 text-xs">
+        <div id="opr-form-box" class="hidden p-5 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3 text-xs">
           <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-indigo-950 text-sm">📝 Cipta Laporan OPR Baharu</h3>
-            <button onclick="toggleOprForm()" class="text-slate-500 font-bold cursor-pointer">Tutup ×</button>
+            <h3 id="opr-form-title" class="font-extrabold text-indigo-950 text-sm">📝 Cipta Laporan OPR Baharu</h3>
+            <button onclick="closeOprForm()" class="text-slate-500 hover:text-slate-800 font-bold cursor-pointer">Tutup ×</button>
           </div>
+          <input type="hidden" id="opr-edit-id" value="">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
               <label class="block font-bold text-slate-700 mb-1">Tajuk Program / Aktiviti</label>
@@ -591,14 +648,23 @@
               <label class="block font-bold text-slate-700 mb-1">Gambar Aktiviti (Muat naik gambar dari peranti atau tampal URL)</label>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input type="file" id="opr-img-file" accept="image/*" onchange="handleOprImageUpload(event)" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
-                <input type="url" id="opr-img-url" placeholder="Atau tampal pautan URL gambar (https://...)" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2">
+                <input type="url" id="opr-img-url" oninput="onOprUrlInput()" placeholder="Atau tampal pautan URL gambar (https://...)" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2">
               </div>
               <input type="hidden" id="opr-img-data" value="">
+              <div id="opr-img-preview-wrap" class="hidden mt-2 flex items-center gap-3 bg-white p-2 rounded-xl border border-slate-200 w-fit">
+                <img id="opr-img-preview" src="" alt="Pratonton Gambar" class="w-16 h-12 object-cover rounded-lg">
+                <button type="button" onclick="clearOprImage()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Buang Gambar</button>
+              </div>
             </div>
           </div>
-          <button onclick="saveNewOpr()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer shadow-sm">
-            💾 Simpan & Terbitkan OPR
-          </button>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="opr-save-btn" onclick="saveOprForm()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer shadow-sm">
+              💾 Simpan & Terbitkan OPR
+            </button>
+            <button type="button" onclick="closeOprForm()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 font-bold cursor-pointer">
+              Batal
+            </button>
+          </div>
         </div>
 
         <div id="opr-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -743,12 +809,13 @@
       </div>
     </div>
 
+    <!-- TAB 8: TETAPAN (TERMASUK SUNGTINGAN BANNER MELINTANG PENTADBIR, GURU & PPM) -->
     <div id="view-tetapan" class="tab-view hidden fade-in space-y-6">
       <div id="tetapan-locked" class="glass-panel border border-white rounded-3xl p-10 text-center space-y-4">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-600 flex items-center justify-center text-3xl shadow-inner">🔒</div>
         <h2 class="font-display text-2xl font-bold text-slate-900">Tetapan Dilindungi</h2>
         <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-          Sila log masuk dengan akaun <strong>Guru / PPM</strong> untuk mengubah minggu menu, maklumat sekolah, visi misi, video montaj, atau senarai murid.
+          Sila log masuk dengan akaun <strong>Guru / PPM</strong> untuk mengubah banner pentadbir/guru/PPM, minggu menu, maklumat sekolah, visi misi, video montaj, atau senarai murid.
         </p>
         <button onclick="handleAuthButton()" class="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-bold cursor-pointer shadow-lg shadow-indigo-500/20 transition">
           🔓 Log Masuk Sekarang
@@ -757,22 +824,69 @@
 
       <div id="tetapan-unlocked" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-panel border border-white rounded-3xl p-6 space-y-4">
-          <h2 class="font-display text-xl font-bold text-slate-900">Kemaskini Sekolah, Profil, Montaj & Menu</h2>
+          <h2 class="font-display text-xl font-bold text-slate-900">Kemaskini Banner Pentadbir/Guru/PPM, Profil & Menu</h2>
           <div class="space-y-3 text-sm">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Nama Prasekolah</label>
               <input type="text" id="set-school" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Guru Bertugas</label>
-                <input type="text" id="set-teacher" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+            <!-- Sunting Banner Pentadbir, Guru & PPM -->
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+              <p class="text-xs font-extrabold text-amber-900">🏛️ Banner Melintang Pentadbir, Guru & PPM</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pentadbir Sekolah</label>
+                  <input type="text" id="set-pentadbir-nama" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Jawatan Pentadbir</label>
+                  <input type="text" id="set-pentadbir-jawatan" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">PPM</label>
-                <input type="text" id="set-ppm" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Guru Prasekolah</label>
+                  <input type="text" id="set-teacher" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Jawatan / Keterangan Guru</label>
+                  <input type="text" id="set-guru-jawatan" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama PPM</label>
+                  <input type="text" id="set-ppm" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Jawatan / Keterangan PPM</label>
+                  <input type="text" id="set-ppm-jawatan" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+                <div class="bg-white p-2 rounded-xl border border-amber-100">
+                  <p class="font-bold text-amber-800 mb-1">Gambar Pentadbir</p>
+                  <input type="file" accept="image/*" onchange="handleStaffPhotoUpload('pentadbir', event)" class="w-full text-[10px]">
+                  <button type="button" onclick="clearStaffPhoto('pentadbir')" class="mt-1 text-rose-500 font-bold hover:underline cursor-pointer">Guna Ikon Asal</button>
+                </div>
+                <div class="bg-white p-2 rounded-xl border border-indigo-100">
+                  <p class="font-bold text-indigo-800 mb-1">Gambar Guru</p>
+                  <input type="file" accept="image/*" onchange="handleStaffPhotoUpload('guru', event)" class="w-full text-[10px]">
+                  <button type="button" onclick="clearStaffPhoto('guru')" class="mt-1 text-rose-500 font-bold hover:underline cursor-pointer">Guna Ikon Asal</button>
+                </div>
+                <div class="bg-white p-2 rounded-xl border border-emerald-100">
+                  <p class="font-bold text-emerald-800 mb-1">Gambar PPM</p>
+                  <input type="file" accept="image/*" onchange="handleStaffPhotoUpload('ppm', event)" class="w-full text-[10px]">
+                  <button type="button" onclick="clearStaffPhoto('ppm')" class="mt-1 text-rose-500 font-bold hover:underline cursor-pointer">Guna Ikon Asal</button>
+                </div>
               </div>
             </div>
+
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Tema Pengajaran Minggu Ini</label>
               <input type="text" id="set-theme" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -840,7 +954,7 @@
           </div>
 
           <button onclick="saveSchoolSettings()" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer shadow-md">
-            💾 Simpan Semua Tetapan, Profil & Menu
+            💾 Simpan Semua Tetapan, Banner & Menu
           </button>
           <p id="save-toast" class="hidden text-xs font-bold text-emerald-600 text-center"></p>
         </div>
@@ -887,12 +1001,9 @@
 
   <div id="opr-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div id="opr-modal-card" class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-indigo-100 fade-in my-auto">
-      <div class="no-print flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
         <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">📄 Pratonton Rasmi One Page Report (OPR)</span>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">🖨️ Cetak / Simpan PDF</button>
-          <button onclick="closeOprModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer">Tutup</button>
-        </div>
+        <div id="opr-modal-actions" class="flex flex-wrap items-center gap-2"></div>
       </div>
       <div id="opr-print-content" class="space-y-4 text-slate-800"></div>
     </div>
@@ -968,7 +1079,7 @@
   <script>
     const SUPABASE_URL = "https://xynkzounlhyyvvzqnnhy.supabase.co";
     const SUPABASE_KEY = "sb_publishable_2dDv1kzfNhTwUKCytYd2bA_7yRM7EL0";
-    const EXTRAS_STORAGE_KEY = "sktb_prasekolah_extras_v1";
+    const EXTRAS_STORAGE_KEY = "sktb_prasekolah_extras_v2";
 
     let sb = null;
     let isTeacherMode = false;
@@ -983,6 +1094,15 @@
     let toastTimer = null;
 
     const defaultExtras = {
+      staffInfo: {
+        pentadbirNama: "Guru Besar SK Tengku Bariah",
+        pentadbirJawatan: "Penaung & Pentadbiran Prasekolah",
+        guruJawatan: "Guru Kelas Qurratu A'yun • KP2026",
+        ppmJawatan: "Pembantu Pengurusan Murid",
+        pentadbirFoto: "",
+        guruFoto: "",
+        ppmFoto: ""
+      },
       visi: "Melahirkan generasi prasekolah yang ceria, berakhlak mulia, celik literasi dan bersedia melangkah ke alam persekolahan dengan penuh keyakinan.",
       misi: [
         "Menyediakan persekitaran pembelajaran yang selamat, inklusif dan merangsang ingin tahu kanak-kanak.",
@@ -1028,6 +1148,18 @@
       ],
       oprList: [
         {
+          id: 1001,
+          tajuk: "Laporan OPR Rasmi Prasekolah (Canva)",
+          tarikh: "2026 • Kelas Qurratu A'yun",
+          kategori: "OPR Canva Rasmi",
+          tempat: "Prasekolah SK Tengku Bariah",
+          objektif: "Dokumentasi bergambar dan laporan rasmi pelaksanaan aktiviti Prasekolah SK Tengku Bariah.",
+          ringkasan: "Klik butang 'Buka Canva' untuk melihat laporan bergambar penuh OPR di Canva, atau tekan 'Edit' dalam Mod Guru untuk mengemaskini tajuk dan butiran.",
+          impak: "Dokumentasi aktiviti murid direkodkan dengan kemas dan mudah dicapai oleh warga sekolah serta ibu bapa.",
+          gambar: "",
+          linkLuar: "https://canva.link/1lo0svuqtc8lmz7"
+        },
+        {
           id: 1,
           tajuk: "Program Minggu Orientasi & Transisi Prasekolah",
           tarikh: "Januari 2026 • 8:00 PG – 12:00 TGH",
@@ -1050,6 +1182,18 @@
           impak: "100% murid mengamalkan tertib makan berjemaah dan habiskan hidangan berkhasiat yang disediakan.",
           gambar: "",
           linkLuar: ""
+        },
+        {
+          id: 3,
+          tajuk: "Sukaneka Ceria & Motor Kasar Prasekolah",
+          tarikh: "Mac 2026 • 8:30 PG – 10:30 PG",
+          kategori: "Fizikal & Kesejahteraan (FK)",
+          tempat: "Padang SK Tengku Bariah",
+          objektif: "Mengembangkan kemahiran motor kasar, koordinasi mata-tangan dan semangat kerjasama berpasukan.",
+          ringkasan: "Murid 5 dan 6 tahun menyertai acara lari bawa bola pingpong, isi air dalam botol dan sukaneka berpasukan dengan penuh ceria.",
+          impak: "Semua murid aktif bergerak serta menunjukkan semangat kesukanan dan keyakinan diri yang tinggi.",
+          gambar: "",
+          linkLuar: ""
         }
       ]
     };
@@ -1061,7 +1205,11 @@
         const raw = localStorage.getItem(EXTRAS_STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultExtras));
         const parsed = JSON.parse(raw);
-        return { ...JSON.parse(JSON.stringify(defaultExtras)), ...parsed };
+        return {
+          ...JSON.parse(JSON.stringify(defaultExtras)),
+          ...parsed,
+          staffInfo: { ...defaultExtras.staffInfo, ...(parsed.staffInfo || {}) }
+        };
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultExtras));
       }
@@ -1173,6 +1321,87 @@
       updateClockAndGreeting();
       renderDailySchedule();
     }, 30000);
+
+    // ===============================================================
+    // BANNER MELINTANG PENTADBIR, GURU & PPM
+    // ===============================================================
+    function renderLeadershipBanner() {
+      const info = { ...defaultExtras.staffInfo, ...(portalExtras.staffInfo || {}) };
+      const guruNama = document.getElementById("hero-teacher")?.textContent || "Cikgu Azima Binti Abdullah";
+      const ppmNama = document.getElementById("hero-ppm")?.textContent || "Siti Nur Fatihah Bt Muhammad Firdaus";
+
+      document.getElementById("banner-pentadbir-nama").textContent = info.pentadbirNama || defaultExtras.staffInfo.pentadbirNama;
+      document.getElementById("banner-pentadbir-jawatan").textContent = info.pentadbirJawatan || defaultExtras.staffInfo.pentadbirJawatan;
+      document.getElementById("banner-guru-nama").textContent = guruNama;
+      document.getElementById("banner-guru-jawatan").textContent = info.guruJawatan || defaultExtras.staffInfo.guruJawatan;
+      document.getElementById("banner-ppm-nama").textContent = ppmNama;
+      document.getElementById("banner-ppm-jawatan").textContent = info.ppmJawatan || defaultExtras.staffInfo.ppmJawatan;
+
+      const setAvatar = (elId, fotoUrl, fallbackEmoji) => {
+        const box = document.getElementById(elId);
+        const clean = safeUrl(fotoUrl);
+        if (clean) {
+          box.innerHTML = `<img src="${escapeHTML(clean)}" alt="Foto" class="w-full h-full object-cover">`;
+        } else {
+          box.textContent = fallbackEmoji;
+        }
+      };
+
+      setAvatar("banner-pentadbir-avatar", info.pentadbirFoto, "🏛️");
+      setAvatar("banner-guru-avatar", info.guruFoto, "👩‍🏫");
+      setAvatar("banner-ppm-avatar", info.ppmFoto, "🤝");
+
+      if (document.getElementById("set-pentadbir-nama")) {
+        document.getElementById("set-pentadbir-nama").value = info.pentadbirNama || "";
+        document.getElementById("set-pentadbir-jawatan").value = info.pentadbirJawatan || "";
+        document.getElementById("set-guru-jawatan").value = info.guruJawatan || "";
+        document.getElementById("set-ppm-jawatan").value = info.ppmJawatan || "";
+      }
+    }
+
+    function handleStaffPhotoUpload(role, event) {
+      if (!isTeacherMode) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = async function () {
+          const canvas = document.createElement("canvas");
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+
+          if (!portalExtras.staffInfo) portalExtras.staffInfo = { ...defaultExtras.staffInfo };
+          if (role === "pentadbir") portalExtras.staffInfo.pentadbirFoto = dataUrl;
+          if (role === "guru") portalExtras.staffInfo.guruFoto = dataUrl;
+          if (role === "ppm") portalExtras.staffInfo.ppmFoto = dataUrl;
+
+          await persistExtras();
+          renderLeadershipBanner();
+          showToast("Gambar berjaya dikemas kini!", "🖼️");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function clearStaffPhoto(role) {
+      if (!isTeacherMode) return;
+      if (!portalExtras.staffInfo) portalExtras.staffInfo = { ...defaultExtras.staffInfo };
+      if (role === "pentadbir") portalExtras.staffInfo.pentadbirFoto = "";
+      if (role === "guru") portalExtras.staffInfo.guruFoto = "";
+      if (role === "ppm") portalExtras.staffInfo.ppmFoto = "";
+      await persistExtras();
+      renderLeadershipBanner();
+      showToast("Ikon asal dipulihkan.", "✅");
+    }
 
     function parseVideoEmbed(rawUrl) {
       const url = safeUrl(rawUrl);
@@ -1404,9 +1633,94 @@
       showToast("Kad bacaan dipadam.", "🗑️");
     }
 
-    function toggleOprForm() {
+    function resetOprFields() {
+      document.getElementById("opr-edit-id").value = "";
+      document.getElementById("opr-tajuk").value = "";
+      document.getElementById("opr-tarikh").value = "";
+      document.getElementById("opr-kategori").value = "Prasekolah SK Tengku Bariah";
+      document.getElementById("opr-tempat").value = "Kelas Qurratu A'yun (5 & 6 Tahun)";
+      document.getElementById("opr-link").value = "";
+      document.getElementById("opr-objektif").value = "";
+      document.getElementById("opr-ringkasan").value = "";
+      document.getElementById("opr-impak").value = "";
+      document.getElementById("opr-img-url").value = "";
+      document.getElementById("opr-img-data").value = "";
+      const fileEl = document.getElementById("opr-img-file");
+      if (fileEl) fileEl.value = "";
+      updateOprImagePreview("");
+    }
+
+    function startNewOpr() {
       if (!isTeacherMode) return;
-      document.getElementById("opr-form-box").classList.toggle("hidden");
+      resetOprFields();
+      document.getElementById("opr-form-title").textContent = "📝 Cipta Laporan OPR Baharu";
+      document.getElementById("opr-save-btn").textContent = "💾 Simpan & Terbitkan OPR";
+      document.getElementById("opr-form-box").classList.remove("hidden");
+      document.getElementById("opr-tajuk").focus();
+    }
+
+    function closeOprForm() {
+      document.getElementById("opr-form-box").classList.add("hidden");
+      resetOprFields();
+    }
+
+    function editOpr(id) {
+      if (!isTeacherMode) return;
+      const item = (portalExtras.oprList || []).find(o => Number(o.id) === Number(id));
+      if (!item) return;
+
+      switchTab("opr");
+      document.getElementById("opr-edit-id").value = String(item.id);
+      document.getElementById("opr-tajuk").value = item.tajuk || "";
+      document.getElementById("opr-tarikh").value = item.tarikh || "";
+      document.getElementById("opr-kategori").value = item.kategori || "";
+      document.getElementById("opr-tempat").value = item.tempat || "";
+      document.getElementById("opr-link").value = item.linkLuar || "";
+      document.getElementById("opr-objektif").value = item.objektif || "";
+      document.getElementById("opr-ringkasan").value = item.ringkasan || "";
+      document.getElementById("opr-impak").value = item.impak || "";
+
+      const imgStr = String(item.gambar || "");
+      if (imgStr.startsWith("data:image/")) {
+        document.getElementById("opr-img-data").value = imgStr;
+        document.getElementById("opr-img-url").value = "";
+      } else {
+        document.getElementById("opr-img-data").value = "";
+        document.getElementById("opr-img-url").value = imgStr;
+      }
+      updateOprImagePreview(imgStr);
+
+      document.getElementById("opr-form-title").textContent = "✏️ Sunting Laporan OPR";
+      document.getElementById("opr-save-btn").textContent = "💾 Simpan Kemaskini OPR";
+      const box = document.getElementById("opr-form-box");
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateOprImagePreview(src) {
+      const wrap = document.getElementById("opr-img-preview-wrap");
+      const img = document.getElementById("opr-img-preview");
+      const clean = safeUrl(src);
+      if (clean) {
+        img.src = clean;
+        wrap.classList.remove("hidden");
+      } else {
+        img.src = "";
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function clearOprImage() {
+      document.getElementById("opr-img-data").value = "";
+      document.getElementById("opr-img-url").value = "";
+      const fileEl = document.getElementById("opr-img-file");
+      if (fileEl) fileEl.value = "";
+      updateOprImagePreview("");
+    }
+
+    function onOprUrlInput() {
+      document.getElementById("opr-img-data").value = "";
+      updateOprImagePreview(document.getElementById("opr-img-url").value.trim());
     }
 
     function handleOprImageUpload(event) {
@@ -1423,7 +1737,10 @@
           canvas.height = img.height * scale;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          document.getElementById("opr-img-data").value = canvas.toDataURL("image/jpeg", 0.72);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("opr-img-data").value = dataUrl;
+          document.getElementById("opr-img-url").value = "";
+          updateOprImagePreview(dataUrl);
           showToast("Gambar OPR sedia dimuatkan!", "🖼️");
         };
         img.src = e.target.result;
@@ -1431,15 +1748,17 @@
       reader.readAsDataURL(file);
     }
 
-    async function saveNewOpr() {
+    async function saveOprForm() {
       if (!isTeacherMode) return;
       const tajuk = document.getElementById("opr-tajuk").value.trim();
       if (!tajuk) {
         showToast("Sila masukkan tajuk program OPR.", "⚠️");
         return;
       }
-      const newOpr = {
-        id: Date.now(),
+
+      const editId = document.getElementById("opr-edit-id").value;
+      const payload = {
+        id: editId ? Number(editId) : Date.now(),
         tajuk,
         tarikh: document.getElementById("opr-tarikh").value.trim() || new Date().toLocaleDateString("ms-MY"),
         kategori: document.getElementById("opr-kategori").value.trim() || "Prasekolah SKTB",
@@ -1451,18 +1770,18 @@
         linkLuar: document.getElementById("opr-link").value.trim()
       };
 
-      portalExtras.oprList = [newOpr, ...(portalExtras.oprList || [])];
-      ["opr-tajuk", "opr-tarikh", "opr-objektif", "opr-ringkasan", "opr-impak", "opr-img-url", "opr-img-data", "opr-link"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-      const fileEl = document.getElementById("opr-img-file");
-      if (fileEl) fileEl.value = "";
+      const currentList = Array.isArray(portalExtras.oprList) ? portalExtras.oprList : [];
+      if (editId) {
+        portalExtras.oprList = currentList.map(o => Number(o.id) === Number(editId) ? payload : o);
+        showToast("Laporan OPR berjaya dikemas kini!", "✏️");
+      } else {
+        portalExtras.oprList = [payload, ...currentList];
+        showToast("Laporan OPR baharu diterbitkan!", "📄");
+      }
 
       await persistExtras();
       renderOprList();
-      toggleOprForm();
-      showToast("Laporan OPR berjaya diterbitkan!", "📄");
+      closeOprForm();
     }
 
     async function deleteOpr(id) {
@@ -1484,28 +1803,34 @@
       grid.innerHTML = list.map(o => {
         const imgUrl = safeUrl(o.gambar);
         const extUrl = safeUrl(o.linkLuar);
+        const isCanva = extUrl.toLowerCase().includes("canva");
         return `
-          <div class="bento-card rounded-3xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div class="bento-card rounded-3xl bg-white border ${isCanva ? 'border-violet-200 ring-1 ring-violet-100' : 'border-slate-100'} shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
               ${imgUrl
                 ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(o.tajuk)}" class="w-full h-40 object-cover border-b border-slate-100">`
-                : `<div class="w-full h-32 bg-gradient-to-br from-indigo-50 via-sky-50 to-amber-50 border-b border-slate-100 flex items-center justify-center text-4xl">📄</div>`
+                : `<div class="w-full h-32 ${isCanva ? 'bg-gradient-to-br from-violet-100 via-indigo-50 to-sky-100' : 'bg-gradient-to-br from-indigo-50 via-sky-50 to-amber-50'} border-b border-slate-100 flex items-center justify-center text-4xl">${isCanva ? '🎨' : '📄'}</div>`
               }
               <div class="p-5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHTML(o.kategori)}</span>
-                  ${isTeacherMode ? `<button onclick="deleteOpr(${Number(o.id)})" class="text-[11px] text-rose-500 font-bold cursor-pointer">Padam</button>` : ""}
+                  <span class="px-2.5 py-0.5 rounded-full ${isCanva ? 'bg-violet-100 text-violet-800' : 'bg-indigo-50 text-indigo-700'} text-[10px] font-extrabold">${escapeHTML(o.kategori)}</span>
+                  ${isTeacherMode ? `
+                    <div class="flex items-center gap-2">
+                      <button onclick="editOpr(${Number(o.id)})" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-bold cursor-pointer">✏️ Edit</button>
+                      <button onclick="deleteOpr(${Number(o.id)})" class="text-[11px] text-rose-500 hover:text-rose-700 font-bold cursor-pointer">Padam</button>
+                    </div>
+                  ` : ""}
                 </div>
                 <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${escapeHTML(o.tajuk)}</h3>
                 <p class="text-[11px] font-semibold text-slate-400">📅 ${escapeHTML(o.tarikh)} • 📍 ${escapeHTML(o.tempat)}</p>
                 <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${escapeHTML(o.ringkasan)}</p>
               </div>
             </div>
-            <div class="px-5 pb-5 flex gap-2">
-              <button onclick="openOprModal(${Number(o.id)})" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition">
+            <div class="px-5 pb-5 flex flex-wrap gap-2">
+              <button onclick="openOprModal(${Number(o.id)})" class="flex-1 min-w-[130px] py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition">
                 👁️ Papar & Cetak OPR
               </button>
-              ${extUrl ? `<a href="${escapeHTML(extUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold">Fail ↗</a>` : ""}
+              ${extUrl ? `<a href="${escapeHTML(extUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl ${isCanva ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:opacity-95' : 'bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800'} text-xs font-bold">${isCanva ? '🎨 Buka Canva ↗' : 'Fail ↗'}</a>` : ""}
             </div>
           </div>
         `;
@@ -1519,6 +1844,14 @@
       const teacherName = document.getElementById("hero-teacher")?.textContent || "Guru Prasekolah";
       const ppmName = document.getElementById("hero-ppm")?.textContent || "PPM Prasekolah";
       const imgUrl = safeUrl(item.gambar);
+      const extUrl = safeUrl(item.linkLuar);
+
+      document.getElementById("opr-modal-actions").innerHTML = `
+        ${extUrl ? `<a href="${escapeHTML(extUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">🎨 Buka Fail Canva ↗</a>` : ""}
+        ${isTeacherMode ? `<button onclick="closeOprModal(); editOpr(${Number(item.id)});" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 text-xs font-bold cursor-pointer">✏️ Edit OPR</button>` : ""}
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">🖨️ Cetak / Simpan PDF</button>
+        <button onclick="closeOprModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer">Tutup</button>
+      `;
 
       document.getElementById("opr-print-content").innerHTML = `
         <div class="border-2 border-indigo-900 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -1554,6 +1887,12 @@
             <div class="rounded-xl overflow-hidden border border-slate-200">
               <p class="bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600 uppercase">4. Lensa Aktiviti</p>
               <img src="${escapeHTML(imgUrl)}" alt="Gambar OPR" class="w-full max-h-64 object-cover">
+            </div>
+          ` : ""}
+
+          ${extUrl ? `
+            <div class="p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-violet-900">🔗 Pautan Reka Bentuk / Fail OPR: <span class="underline">${escapeHTML(extUrl)}</span></span>
             </div>
           ` : ""}
 
@@ -1735,7 +2074,7 @@
         "Jangan risau, data murid di sini dilindungi privasi PDPA! 🛡️"
       ];
       const teacherMsgs = [
-        "Hai Cikgu! Cikgu boleh tambah OPR, Video Montaj & Kad Bacaan terus di sini! 💾",
+        "Hai Cikgu! Cikgu boleh tambah & edit OPR, Banner Pentadbir & Kad Bacaan terus di sini! 💾",
         "Hebat! Anak-anak Kelas Qurratu A'yun semakin cemerlang! 🌟",
         "Tip pantas: Guna butang 'Tanda Semua Hadir' di tab Kehadiran! ✅",
         "Ingat tekan Log Keluar apabila selesai bertugas ya Cikgu! 🔐"
@@ -1914,6 +2253,7 @@
         document.querySelectorAll(".teacher-only").forEach(el => el.classList.add("hidden"));
       }
 
+      renderLeadershipBanner();
       renderProfilAndMontaj();
       renderBacaanGallery();
       renderOprList();
@@ -1945,14 +2285,19 @@
         if (cfg.menu_schedule && typeof cfg.menu_schedule === "object") {
           menuSchedule = cfg.menu_schedule;
         }
-        if (cfg.portal_extras && typeof cfg.portal_extras === "object") {
-          portalExtras = { ...JSON.parse(JSON.stringify(defaultExtras)), ...cfg.portal_extras };
+        if (cfg.portal_extras && typeof cfg.portal_extras === "object" && Object.keys(cfg.portal_extras).length > 0) {
+          portalExtras = {
+            ...JSON.parse(JSON.stringify(defaultExtras)),
+            ...cfg.portal_extras,
+            staffInfo: { ...defaultExtras.staffInfo, ...(cfg.portal_extras.staffInfo || {}) }
+          };
           try { localStorage.setItem(EXTRAS_STORAGE_KEY, JSON.stringify(portalExtras)); } catch (e) {}
         }
       }
 
       populateDayOptions();
       renderMenuViews();
+      renderLeadershipBanner();
       renderProfilAndMontaj();
       renderBacaanGallery();
       renderOprList();
@@ -2050,6 +2395,12 @@
       viewingMenuWeek = activeMenuWeek;
       schoolDaysGroup = document.getElementById("set-days-group").value || "A";
 
+      if (!portalExtras.staffInfo) portalExtras.staffInfo = { ...defaultExtras.staffInfo };
+      portalExtras.staffInfo.pentadbirNama = document.getElementById("set-pentadbir-nama").value.trim() || defaultExtras.staffInfo.pentadbirNama;
+      portalExtras.staffInfo.pentadbirJawatan = document.getElementById("set-pentadbir-jawatan").value.trim() || defaultExtras.staffInfo.pentadbirJawatan;
+      portalExtras.staffInfo.guruJawatan = document.getElementById("set-guru-jawatan").value.trim() || defaultExtras.staffInfo.guruJawatan;
+      portalExtras.staffInfo.ppmJawatan = document.getElementById("set-ppm-jawatan").value.trim() || defaultExtras.staffInfo.ppmJawatan;
+
       portalExtras.visi = document.getElementById("set-visi").value.trim() || defaultExtras.visi;
       const misiLines = document.getElementById("set-misi").value.split("\n").map(s => s.trim()).filter(Boolean);
       portalExtras.misi = misiLines.length ? misiLines : defaultExtras.misi;
@@ -2077,12 +2428,12 @@
       await persistExtras();
 
       const toast = document.getElementById("save-toast");
-      toast.textContent = "✅ Semua tetapan, profil & Menu 4 Minggu berjaya disimpan!";
+      toast.textContent = "✅ Semua tetapan, banner & Menu 4 Minggu berjaya disimpan!";
       await loadAllData();
       toast.classList.remove("hidden");
       launchSparkles(window.innerWidth / 2, window.innerHeight / 2);
-      sayRobot("Yay! Tetapan, profil & menu KPM berjaya dikemas kini! 🎉");
-      showToast("Semua tetapan & profil berjaya disimpan!", "💾");
+      sayRobot("Yay! Tetapan, banner & menu KPM berjaya dikemas kini! 🎉");
+      showToast("Semua tetapan & banner berjaya disimpan!", "💾");
       setTimeout(() => toast.classList.add("hidden"), 3500);
     }
 
@@ -2481,6 +2832,7 @@
       renderKpChart();
       populateDayOptions();
       renderMenuViews();
+      renderLeadershipBanner();
       renderProfilAndMontaj();
       renderBacaanGallery();
       renderOprList();
@@ -2502,4 +2854,3 @@
   </script>
 </body>
 </html>
-```
